@@ -85,7 +85,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip heritage-canvas-bg">
+    <div className="relative min-h-screen w-full overflow-x-clip heritage-canvas-bg sm:bg-[radial-gradient(ellipse_at_top,#4A0A18_0%,#24050C_60%,#140206_100%)]">
       {/* Theme-matched falling petals & sparkles */}
       <ParticleLayer sceneId={envelopeOpen ? activeScene : 'welcome'} />
 
@@ -96,8 +96,8 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Smooth Continuous Vertical Scroll Invitation — transparent sections over unified parchment */}
-      <main className="relative w-full mx-auto sm:max-w-[450px] sm:py-6 space-y-2 sm:space-y-6">
+      {/* Smooth Continuous Vertical Scroll Invitation — locked 9:16 cards on mobile & desktop */}
+      <main className="relative w-full mx-auto sm:max-w-[430px] sm:py-8 space-y-0 sm:space-y-6">
         <ScrollTransitionSection id="welcome" isFirst>
           <SceneWelcome isRevealed={envelopeOpen} />
         </ScrollTransitionSection>
