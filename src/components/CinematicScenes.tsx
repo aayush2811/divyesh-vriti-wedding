@@ -62,7 +62,7 @@ function SceneLine({
           ? { opacity: 1, filter: 'blur(0px)', y: 0 }
           : { opacity: 0, filter: 'blur(6px)', y: 14 }
       }
-      transition={{ duration: 0.48, delay: show ? delay * 0.55 : 0, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.58, delay: show ? delay * 0.85 : 0, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -243,7 +243,7 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
               >
                 <svg
                   viewBox="0 0 180 272"
-                  className="w-44 h-60 sm:w-48 sm:h-64 drop-shadow-[0_8px_20px_rgba(0,0,0,0.62)]"
+                  className="w-32 h-44 sm:w-36 sm:h-48 drop-shadow-[0_8px_20px_rgba(0,0,0,0.62)]"
                   fill="none"
                   aria-label="D & V Monogram"
                 >
@@ -384,30 +384,54 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
                   initial={{ opacity: 0, letterSpacing: '0.5em' }}
                   animate={{ opacity: 1, letterSpacing: '0.32em' }}
                   transition={{ duration: 1.1, delay: 2.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-2 font-royal text-sm sm:text-base text-[#F3DF9B] font-medium"
+                  className="mt-1.5 font-royal text-sm sm:text-base text-[#F3DF9B] font-medium"
                 >
-                  24 . 01 . 27
+                  26 . 01 . 27
                 </motion.p>
 
                 <motion.p
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 0.9, y: 0 }}
                   transition={{ duration: 0.9, delay: 2.75 }}
-                  className="mt-2 font-guj-serif text-xs tracking-wider text-[#FDE68A]/90"
+                  className="mt-1 font-guj-serif text-[11px] tracking-wider text-[#FDE68A]/90"
                 >
                   ચિ. દિવ્યેશ &amp; ચિ. વિર્તિ
                 </motion.p>
 
-                <motion.button
-                  type="button"
-                  onClick={onOpened}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.92 }}
-                  transition={{ delay: 3.1, duration: 0.7 }}
-                  className="mt-6 cursor-pointer rounded-full border border-[#D4AF37]/65 bg-[#2D040C]/70 px-5 py-2 font-royal text-[10px] tracking-[0.24em] uppercase text-[#F3DF9B] hover:bg-[#5B0E1E]"
+                {/* Pinned Save-the-Date Board Photo Card with 3D Gold Pushpin */}
+                <motion.div
+                  initial={{ opacity: 0, y: 18, rotate: -7, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, rotate: -3, scale: 1 }}
+                  transition={{ duration: 0.95, delay: 2.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative mt-4 mx-auto w-40 sm:w-44 rounded-[4px] bg-[#FAF4EC] p-2 pb-4 shadow-[0_16px_34px_rgba(0,0,0,0.68)] border border-[#E6D3B3]"
                 >
-                  Enter Celebration ↓
-                </motion.button>
+                  {/* 3D Metallic Gold Pushpin at top center */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
+                  >
+                    <div
+                      className="h-4.5 w-4.5 rounded-full border border-[#F9E7A8]/80 shadow-[0_4px_8px_rgba(0,0,0,0.65)]"
+                      style={{
+                        background:
+                          'radial-gradient(circle at 32% 28%, #FFF8DC 0%, #E5C153 38%, #A67C00 85%, #6B4F00 100%)',
+                      }}
+                    />
+                    <div className="h-1.5 w-[2px] -mt-0.5 bg-gradient-to-b from-[#4A3600] to-transparent opacity-75" />
+                  </div>
+
+                  {/* Cropped Couple Photo inside Polaroid Frame */}
+                  <div className="relative w-full aspect-[4/4.6] overflow-hidden rounded-[2px] bg-[#2B3322]">
+                    <img
+                      src="/assets/save-the-date-pin.jpg"
+                      alt="Divyesh & Vriti Save the Date"
+                      className="w-full h-full object-cover object-[52%_18%] scale-[1.3]"
+                    />
+                  </div>
+                  <p className="mt-2 font-script text-[15px] leading-none text-[#5B0E1E]">
+                    Save the Date
+                  </p>
+                </motion.div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -774,7 +798,7 @@ export function SceneSangeet() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.18 }}
+        viewport={{ once: true, amount: 0.35 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#070E20] text-[#FAF6EE] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -926,7 +950,7 @@ export function SceneManglik() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.18 }}
+        viewport={{ once: true, amount: 0.35 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#EBF1E6] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center overflow-hidden flex flex-col justify-start"
       >
         {/* Clean animated heritage arch + peacocks + floral garden video (no placeholder text) */}
@@ -1002,7 +1026,7 @@ export function SceneHaldi() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.18 }}
+        viewport={{ once: true, amount: 0.35 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -1105,7 +1129,7 @@ export function SceneWedding() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.18 }}
+        viewport={{ once: true, amount: 0.35 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
       >
         {/* Full-bleed Carved Sandstone Mandap Arch + Varmala & Havan — floral garland drops in gently */}
@@ -1239,7 +1263,20 @@ export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
   const [guests, setGuests] = useState(2);
   const [selectedEvents, setSelectedEvents] = useState<string[]>(['sangeet', 'haldi', 'wedding']);
   const [error, setError] = useState('');
+  const [submittedRsvp, setSubmittedRsvp] = useState<{
+    name: string;
+    guests: number;
+    events: string[];
+  } | null>(() => {
+    try {
+      const saved = localStorage.getItem('dv_rsvp_2027');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
   const [toast, setToast] = useState<string | null>(null);
+  const [showRsvp, setShowRsvp] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => setTimeLeft(computeTimeLeft()), 1000);
@@ -1248,32 +1285,47 @@ export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
 
   const showToast = (msg: string) => {
     setToast(msg);
-    window.setTimeout(() => setToast(null), 2600);
+    window.setTimeout(() => setToast(null), 2800);
   };
 
   const toggleEvent = (id: string) => {
+    setError('');
     setSelectedEvents((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
   };
 
+  const buildWhatsAppUrl = (guestName: string, guestCount: number, events: string[]) => {
+    const eventLabels = EVENT_OPTIONS.filter((ev) => events.includes(ev.id))
+      .map((ev) => `• ${ev.guj} (${ev.label})`)
+      .join('\n');
+    const text = `॥ શ્રી ગણેશાય નમઃ ॥\nRSVP — Divyesh & Vriti Wedding\n\nName: ${guestName}\nGuests: ${guestCount}\nAttending:\n${eventLabels}`;
+    return `https://api.whatsapp.com/send?phone=918320911267&text=${encodeURIComponent(text)}`;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
-      setError('Please enter your name.');
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setError('Please enter your name / આપનું નામ લખો');
       return;
     }
     if (selectedEvents.length === 0) {
-      setError('Please select at least one event.');
+      setError('Please select at least one event');
       return;
     }
     setError('');
-    const eventLabels = EVENT_OPTIONS.filter((ev) => selectedEvents.includes(ev.id))
-      .map((ev) => `• ${ev.guj} (${ev.label})`)
-      .join('\n');
-    const text = `॥ શ્રી ગણેશાય નમઃ ॥\nRSVP — Divyesh & Vriti Wedding\n\nName: ${name.trim()}\nGuests: ${guests}\nEvents:\n${eventLabels}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    showToast('Opening WhatsApp RSVP ✨');
+    const record = { name: trimmed, guests, events: selectedEvents };
+    setSubmittedRsvp(record);
+    try {
+      localStorage.setItem('dv_rsvp_2027', JSON.stringify(record));
+    } catch {
+      // ignore storage errors
+    }
+    showToast('RSVP confirmed! Opening WhatsApp ✨');
+    const waUrl = buildWhatsAppUrl(trimmed, guests, selectedEvents);
+    // Navigate directly so mobile Safari / WhatsApp in-app browser never blocks popup
+    window.location.assign(waUrl);
   };
 
   const handleShare = async () => {
@@ -1296,148 +1348,195 @@ export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
 
   return (
     <div className="relative flex w-full items-center justify-center p-0">
-      <div className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-5 pt-12 pb-12 sm:py-8 sm:px-7 text-center flex flex-col justify-center overflow-hidden">
-        {/* Subtle heritage archway background behind RSVP feathered at top */}
-        <img
-          src="/assets/royal-peacock-elephant-arch.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
-          style={{
-            maskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 100%)',
-          }}
+      <motion.div
+        onViewportEnter={() => setShowRsvp(true)}
+        viewport={{ once: true, amount: 0.18 }}
+        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-6 pt-[13%] pb-[28%] sm:px-7 text-center flex flex-col justify-start overflow-hidden"
+      >
+        {/* Animated Floral Garden & Pastel Sky Video Background */}
+        <video
+          src="/assets/rsvp-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
         />
+
         <div className="relative z-10">
-        {/* Live Countdown */}
-        <div className="grid grid-cols-4 gap-2 mb-5">
-          {[
-            { l: 'Days', v: timeLeft.days },
-            { l: 'Hours', v: timeLeft.hours },
-            { l: 'Mins', v: timeLeft.minutes },
-            { l: 'Secs', v: timeLeft.seconds },
-          ].map((u) => (
-            <div
-              key={u.l}
-              className="rounded-xl border border-[#D4AF37]/55 bg-[#FFFDF9] py-2 text-center shadow-sm"
-            >
-              <span className="block font-royal text-lg sm:text-xl font-bold text-[#8E2440] tabular-nums">
-                {String(u.v).padStart(2, '0')}
-              </span>
-              <span className="block font-ui text-[9px] uppercase tracking-wider text-[#6D3B32]">
-                {u.l}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <h3 className="font-guj-serif text-xl font-bold text-[#8E2440] mb-3">
-          RSVP • સ્નેહભર્યું નિમંત્રણ
-        </h3>
-
-        <form onSubmit={handleSubmit} className="space-y-3 text-left">
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your Name / આપનું નામ"
-            className="w-full rounded-xl border border-[#C9A26A] bg-[#FFFDF9] px-3.5 py-2.5 text-sm text-[#4A2C2A] placeholder:text-[#9C7B7E] focus:outline-none focus:border-[#8E2440]"
-          />
-
-          <div className="flex items-center justify-between rounded-xl border border-[#C9A26A] bg-[#FFFDF9] px-3 py-2">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-[#6D3B32]">
-              <Users className="w-4 h-4 text-[#B68438]" /> Guests: {guests}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[#C9A26A] text-[#6D3B32]"
-              >
-                <Minus className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setGuests((g) => Math.min(20, g + 1))}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg bg-[#8E2440] text-white"
-              >
-                <Plus className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-1.5">
-            {EVENT_OPTIONS.map((ev) => {
-              const checked = selectedEvents.includes(ev.id);
-              return (
-                <button
-                  key={ev.id}
-                  type="button"
-                  onClick={() => toggleEvent(ev.id)}
-                  className={`flex cursor-pointer items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11px] font-medium transition-colors ${
-                    checked
-                      ? 'border-[#8E2440] bg-[#8E2440]/10 text-[#8E2440]'
-                      : 'border-[#C9A26A]/60 bg-[#FFFDF9] text-[#6D3B32]'
-                  }`}
+          {/* Step 1: Live Countdown */}
+          <SceneLine show={showRsvp} delay={0.1}>
+            <div className="grid grid-cols-4 gap-1.5 mb-3">
+              {[
+                { l: 'Days', v: timeLeft.days },
+                { l: 'Hours', v: timeLeft.hours },
+                { l: 'Mins', v: timeLeft.minutes },
+                { l: 'Secs', v: timeLeft.seconds },
+              ].map((u) => (
+                <div
+                  key={u.l}
+                  className="rounded-xl border border-[#D4AF37]/55 bg-[#FFFDF9]/90 backdrop-blur-sm py-1.5 text-center shadow-sm"
                 >
-                  {checked && <Check className="w-3 h-3 shrink-0" />}
-                  <span className="truncate">{ev.label}</span>
+                  <span className="block font-royal text-base sm:text-lg font-bold text-[#8E2440] tabular-nums">
+                    {String(u.v).padStart(2, '0')}
+                  </span>
+                  <span className="block font-ui text-[8.5px] uppercase tracking-wider text-[#6D3B32]">
+                    {u.l}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </SceneLine>
+
+          {/* Step 2: RSVP Title */}
+          <SceneLine show={showRsvp} delay={0.4}>
+            <h3 className="font-guj-serif text-lg font-bold text-[#8E2440] mb-2">
+              RSVP • સ્નેહભર્યું નિમંત્રણ
+            </h3>
+          </SceneLine>
+
+          {/* Step 3: RSVP Form or Confirmed Card */}
+          <SceneLine show={showRsvp} delay={0.7}>
+            {submittedRsvp ? (
+              <div className="rounded-2xl border border-[#D4AF37]/60 bg-[#FFFDF9]/92 backdrop-blur-sm p-3.5 text-center shadow-sm space-y-2">
+                <p className="font-guj-serif text-sm font-bold text-[#15803D]">
+                  ✓ આભાર, {submittedRsvp.name}!
+                </p>
+                <p className="font-ui text-[11px] text-[#5A3530]">
+                  RSVP saved for <strong>{submittedRsvp.guests}</strong> guest{submittedRsvp.guests > 1 ? 's' : ''} (
+                  {submittedRsvp.events.length} event{submittedRsvp.events.length > 1 ? 's' : ''})
+                </p>
+                <div className="flex gap-2 justify-center pt-1">
+                  <a
+                    href={buildWhatsAppUrl(submittedRsvp.name, submittedRsvp.guests, submittedRsvp.events)}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#15803D] px-4 py-2 text-[11px] font-ui font-bold text-white shadow-sm hover:bg-[#166534]"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" /> Send on WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedRsvp(null)}
+                    className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#C9A26A] bg-white px-3 py-2 text-[11px] font-ui font-semibold text-[#6D3B32]"
+                  >
+                    Edit
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-2 text-left">
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="Your Name / આપનું નામ"
+                  className="w-full rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-2 text-xs sm:text-sm text-[#4A2C2A] placeholder:text-[#9C7B7E] focus:outline-none focus:border-[#8E2440]"
+                />
+
+                <div className="flex items-center justify-between rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-1.5">
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-[#6D3B32]">
+                    <Users className="w-3.5 h-3.5 text-[#B68438]" /> Guests: {guests}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                      className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg border border-[#C9A26A] text-[#6D3B32]"
+                    >
+                      <Minus className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setGuests((g) => Math.min(20, g + 1))}
+                      className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg bg-[#8E2440] text-white"
+                    >
+                      <Plus className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-1.5">
+                  {EVENT_OPTIONS.map((ev) => {
+                    const checked = selectedEvents.includes(ev.id);
+                    return (
+                      <button
+                        key={ev.id}
+                        type="button"
+                        onClick={() => toggleEvent(ev.id)}
+                        className={`flex cursor-pointer items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[10.5px] font-medium transition-colors ${
+                          checked
+                            ? 'border-[#8E2440] bg-[#8E2440]/12 text-[#8E2440]'
+                            : 'border-[#C9A26A]/60 bg-[#FFFDF9]/92 text-[#6D3B32]'
+                        }`}
+                      >
+                        {checked && <Check className="w-3 h-3 shrink-0" />}
+                        <span className="truncate">{ev.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {error && <p className="text-[11px] text-red-700 font-medium">{error}</p>}
+
+                <button
+                  type="submit"
+                  className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#15803D] py-2.5 text-xs font-ui font-bold text-white shadow-sm hover:bg-[#166534]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" /> Confirm &amp; Send via WhatsApp
                 </button>
-              );
-            })}
-          </div>
+              </form>
+            )}
+          </SceneLine>
 
-          {error && <p className="text-xs text-red-700 font-medium">{error}</p>}
+          {/* Step 4: Calendar & Share */}
+          <SceneLine show={showRsvp} delay={1.0}>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  downloadAllEventsIcs();
+                  showToast('Calendar (.ics) saved 📅');
+                }}
+                className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9]/92 py-2 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
+              >
+                <CalendarPlus className="w-3 h-3" /> Add to Calendar
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9]/92 py-2 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
+              >
+                <Share2 className="w-3 h-3" /> Share
+              </button>
+            </div>
+          </SceneLine>
 
-          <button
-            type="submit"
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#15803D] py-3 text-xs font-ui font-bold text-white shadow-sm hover:bg-[#166534]"
-          >
-            <MessageCircle className="w-4 h-4" /> Submit via WhatsApp
-          </button>
-        </form>
+          {/* Step 5: Final Blessing & Replay */}
+          <SceneLine show={showRsvp} delay={1.3}>
+            <GoldDivider className="my-2.5 w-24 mx-auto" tone="maroon" />
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              downloadAllEventsIcs();
-              showToast('Calendar (.ics) saved 📅');
-            }}
-            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9] py-2.5 text-[11px] font-ui font-semibold text-[#6D3B32]"
-          >
-            <CalendarPlus className="w-3.5 h-3.5" /> Add to Calendar
-          </button>
-          <button
-            type="button"
-            onClick={handleShare}
-            className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9] py-2.5 text-[11px] font-ui font-semibold text-[#6D3B32]"
-          >
-            <Share2 className="w-3.5 h-3.5" /> Share
-          </button>
+            <p className="font-guj-serif text-xs font-semibold text-[#6D3B32] leading-relaxed">
+              તમામ પ્રસંગોએ પધારી નવદંપતીને આશીર્વાદ આપવા સ્નેહભર્યું આમંત્રણ.
+            </p>
+
+            <button
+              type="button"
+              onClick={onReplay}
+              className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-ui font-semibold text-[#8E2440] underline-offset-4 hover:underline"
+            >
+              <RotateCcw className="w-3 h-3" /> Replay Invitation
+            </button>
+          </SceneLine>
+
+          {toast && (
+            <div className="mt-2 rounded-full bg-[#6D3B32] px-4 py-1 text-[11px] text-[#FAF4EC]">
+              {toast}
+            </div>
+          )}
         </div>
-
-        <GoldDivider className="my-4 w-32 mx-auto" tone="maroon" />
-
-        <p className="font-guj-serif text-sm font-semibold text-[#6D3B32] leading-relaxed">
-          તમામ પ્રસંગોએ પધારી નવદંપતીને આશીર્વાદ આપવા સ્નેહભર્યું આમંત્રણ.
-        </p>
-
-        <button
-          type="button"
-          onClick={onReplay}
-          className="mt-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-ui font-semibold text-[#8E2440] underline-offset-4 hover:underline"
-        >
-          <RotateCcw className="w-3.5 h-3.5" /> Replay Invitation Video
-        </button>
-
-        {toast && (
-          <div className="mt-2 rounded-full bg-[#6D3B32] px-4 py-1.5 text-xs text-[#FAF4EC]">
-            {toast}
-          </div>
-        )}
-        </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
