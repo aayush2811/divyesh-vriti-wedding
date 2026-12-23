@@ -62,7 +62,7 @@ function SceneLine({
           ? { opacity: 1, filter: 'blur(0px)', y: 0 }
           : { opacity: 0, filter: 'blur(6px)', y: 14 }
       }
-      transition={{ duration: 0.7, delay: show ? delay : 0, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.48, delay: show ? delay * 0.55 : 0, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -170,16 +170,17 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
       className="fixed inset-0 z-40 flex items-center justify-center p-0 sm:px-4 sm:py-6 overflow-hidden sm:bg-[#190308]/85 sm:backdrop-blur-md"
     >
       <div
-        onClick={stage === 'closed' ? handleOpen : undefined}
+        onClick={stage === 'closed' ? handleOpen : showMonogram ? onOpened : undefined}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
           if (stage === 'closed' && (e.key === 'Enter' || e.key === ' ')) handleOpen();
+          else if (showMonogram && (e.key === 'Enter' || e.key === ' ')) onOpened();
         }}
         aria-label="Tap wax seal to open wedding invitation"
         style={{ perspective: '1400px' }}
-        className={`relative w-full h-[100svh] sm:h-[min(90svh,764px)] sm:w-[calc(min(90svh,764px)*9/16)] sm:rounded-3xl overflow-hidden bg-[#420713] sm:border sm:border-[#D4AF37]/50 sm:shadow-[0_28px_70px_rgba(0,0,0,0.7)] focus:outline-none ${
-          stage === 'closed' ? 'cursor-pointer' : 'cursor-default'
+        className={`relative w-full h-[100dvh] sm:h-[min(90svh,764px)] sm:w-[calc(min(90svh,764px)*9/16)] sm:rounded-3xl overflow-hidden bg-[#420713] sm:border sm:border-[#D4AF37]/50 sm:shadow-[0_28px_70px_rgba(0,0,0,0.7)] focus:outline-none ${
+          stage === 'closed' || showMonogram ? 'cursor-pointer' : 'cursor-default'
         }`}
       >
         {/* Rich Gold-Dusted Embossed Floral & Lotus Damask Pattern */}
@@ -773,7 +774,7 @@ export function SceneSangeet() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.42 }}
+        viewport={{ once: true, amount: 0.18 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#070E20] text-[#FAF6EE] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -925,7 +926,7 @@ export function SceneManglik() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.42 }}
+        viewport={{ once: true, amount: 0.18 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#EBF1E6] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center overflow-hidden flex flex-col justify-start"
       >
         {/* Clean animated heritage arch + peacocks + floral garden video (no placeholder text) */}
@@ -1001,7 +1002,7 @@ export function SceneHaldi() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.42 }}
+        viewport={{ once: true, amount: 0.18 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -1104,7 +1105,7 @@ export function SceneWedding() {
     <div className="relative flex w-full items-center justify-center p-0">
       <motion.div
         onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.42 }}
+        viewport={{ once: true, amount: 0.18 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
       >
         {/* Full-bleed Carved Sandstone Mandap Arch + Varmala & Havan — floral garland drops in gently */}

@@ -16,7 +16,6 @@ const SECTION_IDS = ['welcome', 'sangeet', 'manglik', 'haldi', 'wedding', 'rsvp'
 function ScrollTransitionSection({
   id,
   children,
-  isFirst = false,
 }: {
   id: string;
   children: ReactNode;
@@ -28,20 +27,11 @@ function ScrollTransitionSection({
     offset: ['start end', 'end start'],
   });
 
-  const y = useTransform(
-    scrollYProgress,
-    isFirst ? [0, 0.5, 1] : [0, 0.22, 0.78, 1],
-    isFirst ? [0, 0, -16] : [32, 0, 0, -18],
-  );
-  const opacity = useTransform(
-    scrollYProgress,
-    isFirst ? [0, 0.5, 0.9, 1] : [0, 0.16, 0.84, 1],
-    isFirst ? [1, 1, 0.9, 0.75] : [0.72, 1, 1, 0.78],
-  );
+  const opacity = useTransform(scrollYProgress, [0, 0.14, 0.86, 1], [0.82, 1, 1, 0.85]);
 
   return (
-    <section id={id} ref={ref} className="relative snap-start snap-always">
-      <motion.div style={{ y, opacity }} className="will-change-transform">
+    <section id={id} ref={ref} className="relative">
+      <motion.div style={{ opacity }}>
         {children}
       </motion.div>
     </section>

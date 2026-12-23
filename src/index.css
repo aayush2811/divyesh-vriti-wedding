@@ -29,12 +29,13 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  @media (max-width: 639px) {
-    html {
-      scroll-snap-type: y mandatory;
-    }
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
   }
 
   body {
