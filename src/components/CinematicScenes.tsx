@@ -33,8 +33,36 @@ function BlurReveal({
     <motion.div
       initial={{ opacity: 0, filter: 'blur(6px)', y: 16 }}
       whileInView={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.45 }}
+      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* Deterministic card-synced line-by-line reveal (waits until card itself is 42% in view) */
+function SceneLine({
+  children,
+  show,
+  delay = 0,
+  className = '',
+}: {
+  children: ReactNode;
+  show: boolean;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, filter: 'blur(6px)', y: 14 }}
+      animate={
+        show
+          ? { opacity: 1, filter: 'blur(0px)', y: 0 }
+          : { opacity: 0, filter: 'blur(6px)', y: 14 }
+      }
+      transition={{ duration: 0.7, delay: show ? delay : 0, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -656,7 +684,7 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
       transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
       className="relative flex w-full items-center justify-center p-0"
     >
-      <div className="relative w-full aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col items-center justify-center">
+      <div className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col items-center justify-center">
         {/* Full-screen Peacock & Elephant Heritage Archway gently descending & blooming */}
         <motion.img
           key={isRevealed ? 'arch-open' : 'arch-wait'}
@@ -679,47 +707,47 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
 
         {/* Keyed on isRevealed so line-by-line animation plays AFTER the envelope finishes opening! */}
         {isRevealed && (
-          <div key="welcome-lines" className="relative z-10 px-6 pt-16 pb-20 sm:py-10 sm:px-9 text-center">
+          <div key="welcome-lines" className="relative z-10 px-7 pt-10 pb-14 sm:py-8 sm:px-9 text-center">
             <BlurReveal delay={0.15}>
-              <h2 className="font-guj-serif text-xl sm:text-2xl font-bold text-[#6D3B32]">
+              <h2 className="font-guj-serif text-lg sm:text-xl font-bold text-[#6D3B32]">
                 ॥ શુભ લગ્નોત્સવ ॥
               </h2>
-              <GoldDivider className="my-2 w-36 mx-auto" tone="maroon" />
+              <GoldDivider className="my-1.5 w-28 mx-auto" tone="maroon" />
             </BlurReveal>
 
             <BlurReveal delay={0.55}>
-              <p className="font-guj-serif text-[12.5px] sm:text-sm leading-[1.8] text-[#5A3530] font-medium">
+              <p className="font-guj-serif text-[11px] sm:text-xs leading-[1.7] text-[#5A3530] font-medium">
                 બે હૃદય, બે પરિવાર અને એક સુંદર સફરની શરૂઆત...
                 <br />
                 શ્રી બહુચર માતાજીની અસીમ કૃપાથી તથા વડીલોના આશીર્વાદથી
               </p>
             </BlurReveal>
 
-            <div className="my-4 space-y-1.5">
+            <div className="my-3 space-y-1">
               <BlurReveal delay={0.95}>
-                <h3 className="font-guj-serif text-2xl sm:text-3xl font-extrabold text-[#8E2440]">
+                <h3 className="font-guj-serif text-xl sm:text-2xl font-extrabold text-[#8E2440]">
                   ચિ. દિવ્યેશ
                 </h3>
-                <p className="font-guj-sans text-[11.5px] sm:text-xs text-[#5A3530] mt-0.5">
+                <p className="font-guj-sans text-[10px] sm:text-[11px] text-[#5A3530] mt-0.5">
                   (સુપુત્ર સૌ. ભાવિકાબેન તથા શ્રી રાકેશભાઈ કાંતિલાલ શાહ — કોબા)
                 </p>
               </BlurReveal>
 
               <BlurReveal delay={1.3}>
-                <span className="block font-script text-2xl text-[#B68438] leading-none">weds</span>
+                <span className="block font-script text-xl text-[#B68438] leading-none">weds</span>
               </BlurReveal>
 
               <BlurReveal delay={1.6}>
-                <h3 className="font-guj-serif text-2xl sm:text-3xl font-extrabold text-[#8E2440]">
+                <h3 className="font-guj-serif text-xl sm:text-2xl font-extrabold text-[#8E2440]">
                   ચિ. વિર્તિ
                 </h3>
-                <p className="font-guj-sans text-[11.5px] sm:text-xs text-[#5A3530] mt-0.5">
+                <p className="font-guj-sans text-[10px] sm:text-[11px] text-[#5A3530] mt-0.5">
                   (સુપુત્રી સૌ. જુગીશાબેન તથા શ્રી યતીનભાઈ ચિનુભાઈ શાહ — બહિયલ)
                 </p>
               </BlurReveal>
             </div>
 
-            <BlurReveal delay={2.0} className="border-t border-[#D4AF37]/45 pt-3 text-[11.5px] sm:text-xs leading-relaxed text-[#5A3530]">
+            <BlurReveal delay={2.0} className="border-t border-[#D4AF37]/45 pt-2.5 text-[10px] sm:text-[11px] leading-relaxed text-[#5A3530]">
               <p className="font-guj-serif font-semibold text-[#6D3B32]">
                 સ્વ. કાંતિલાલ ભોગીલાલ શાહ પરિવાર, ગં. સરલાબેન કાંતિલાલ શાહ
               </p>
@@ -739,10 +767,14 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
 /* SCENE 3: SANGEET SANDHYA & RING CEREMONY (Disco Balls & Starry Night)      */
 /* -------------------------------------------------------------------------- */
 export function SceneSangeet() {
+  const [showText, setShowText] = useState(false);
+
   return (
     <div className="relative flex w-full items-center justify-center p-0">
-      <div
-        className="relative w-full aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#070E20] text-[#FAF6EE] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
+      <motion.div
+        onViewportEnter={() => setShowText(true)}
+        viewport={{ once: true, amount: 0.42 }}
+        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#070E20] text-[#FAF6EE] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
           WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -759,7 +791,7 @@ export function SceneSangeet() {
           aria-hidden="true"
           animate={{ rotate: 360 }}
           transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
-          className="pointer-events-none absolute left-[17%] top-[9%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] mix-blend-screen opacity-55"
+          className="pointer-events-none absolute left-[16.5%] top-[13%] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] mix-blend-screen opacity-55"
           style={{
             background:
               'conic-gradient(from 0deg, transparent 0deg, rgba(253,230,138,0.22) 14deg, transparent 28deg, transparent 72deg, rgba(191,219,254,0.22) 86deg, transparent 102deg, transparent 150deg, rgba(255,255,255,0.2) 164deg, transparent 180deg, transparent 230deg, rgba(253,230,138,0.18) 244deg, transparent 260deg, transparent 305deg, rgba(191,219,254,0.2) 320deg, transparent 335deg)',
@@ -771,7 +803,7 @@ export function SceneSangeet() {
           aria-hidden="true"
           animate={{ rotate: -360 }}
           transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
-          className="pointer-events-none absolute right-[14.2%] top-[7%] translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] mix-blend-screen opacity-55"
+          className="pointer-events-none absolute right-[14%] top-[13%] translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] mix-blend-screen opacity-55"
           style={{
             background:
               'conic-gradient(from 25deg, transparent 0deg, rgba(191,219,254,0.22) 14deg, transparent 28deg, transparent 80deg, rgba(253,230,138,0.22) 94deg, transparent 110deg, transparent 160deg, rgba(255,255,255,0.2) 174deg, transparent 190deg, transparent 245deg, rgba(191,219,254,0.18) 258deg, transparent 274deg, transparent 315deg, rgba(253,230,138,0.2) 330deg, transparent 345deg)',
@@ -780,18 +812,44 @@ export function SceneSangeet() {
           }}
         />
 
-        {/* Real animated transparent spinning 3D silver disco balls hanging from top (proportional % sizing) */}
-        <img
-          src="/assets/disco-ball.webp"
-          alt=""
+        {/* Soft midnight-navy sky masks to hide the static baked-in disco balls */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-[17%] -translate-x-1/2 -top-[0.8%] w-[26%] aspect-square object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]"
+          className="pointer-events-none absolute left-[16.5%] top-[8.2%] -translate-x-1/2 -translate-y-1/2 w-[20%] aspect-square rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, #0A132A 58%, rgba(10,19,42,0.85) 75%, transparent 100%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[14%] top-[6.8%] translate-x-1/2 -translate-y-1/2 w-[20%] aspect-square rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, #0A132A 58%, rgba(10,19,42,0.85) 75%, transparent 100%)',
+          }}
+        />
+
+        {/* Hanging silver strings + animated transparent spinning 3D silver disco balls positioned lower below top fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[16.5%] top-0 -translate-x-1/2 w-[1px] h-[9%] bg-gradient-to-b from-transparent via-white/40 to-white/65"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[14%] top-0 translate-x-1/2 w-[1px] h-[9%] bg-gradient-to-b from-transparent via-white/40 to-white/65"
         />
         <img
           src="/assets/disco-ball.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-[14.2%] translate-x-1/2 -top-[2.4%] w-[26%] aspect-square object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]"
+          className="pointer-events-none absolute left-[16.5%] -translate-x-1/2 top-[3.5%] w-[24%] aspect-square object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]"
+        />
+        <img
+          src="/assets/disco-ball.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[14%] translate-x-1/2 top-[3.5%] w-[24%] aspect-square object-contain drop-shadow-[0_0_20px_rgba(255,255,255,0.45)]"
         />
         {/* Subtle dark starry gradient in upper half so typography stays crisp without hiding the couple */}
         <div
@@ -799,57 +857,60 @@ export function SceneSangeet() {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,14,32,0.58)_0%,rgba(7,14,32,0.68)_46%,transparent_64%)]"
         />
 
-        {/* Typography & Actions cleanly nestled in the open upper starry sky (couple faces 100% clear below) */}
-        <div className="relative z-10 px-5 pt-[11%] pb-4 text-center">
-          <BlurReveal delay={0.1}>
-            <p className="font-royal text-[9px] tracking-[0.22em] text-[#F3DF9B] uppercase drop-shadow">
+        {/* Typography & Actions centered cleanly in the open starry sky below the disco balls */}
+        <div className="relative z-10 px-6 pt-[25%] pb-4 text-center">
+          <SceneLine show={showText} delay={0.1}>
+            <p className="font-royal text-[8px] tracking-[0.22em] text-[#F3DF9B] uppercase drop-shadow">
               Vikram Samvat 2083 • Posh Vad - 2
             </p>
-            <h2 className="mt-0.5 font-guj-serif text-base sm:text-lg font-bold gold-foil-text drop-shadow">
+            <h2 className="mt-0.5 font-guj-serif text-[15px] sm:text-[17px] font-bold gold-foil-text drop-shadow">
               ॥ સંગીત સંધ્યા / રિંગ સેરેમની ॥
             </h2>
-            <p className="font-guj-serif text-xs font-semibold text-[#FFFBEB]">
+          </SceneLine>
+          <SceneLine show={showText} delay={0.45}>
+            <p className="font-guj-serif text-[11px] font-semibold text-[#FFFBEB]">
               રવિવાર, ૨૪.૦૧.૨૦૨૭
             </p>
-          </BlurReveal>
+            <GoldDivider className="my-1.5 w-24 mx-auto" tone="gold" />
+          </SceneLine>
 
-          <GoldDivider className="my-1.5 w-28 mx-auto" tone="gold" />
+          <SceneLine show={showText} delay={0.8} className="space-y-0.5 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
+            <p><span className="font-ui text-[9.5px] font-bold text-[#F3DF9B] mr-1.5">06:30 PM</span> ॥ રિંગ સેરેમની ॥</p>
+          </SceneLine>
+          <SceneLine show={showText} delay={1.15} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
+            <p><span className="font-ui text-[9.5px] font-bold text-[#F3DF9B] mr-1.5">07:00 PM</span> ॥ સંગીત સંધ્યા ॥</p>
+          </SceneLine>
+          <SceneLine show={showText} delay={1.5} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
+            <p><span className="font-ui text-[9.5px] font-bold text-[#F3DF9B] mr-1.5">07:30 PM</span> ॥ ડિનર ॥</p>
+          </SceneLine>
 
-          <BlurReveal delay={0.35} className="space-y-0.5 font-guj-serif text-[11.5px] sm:text-xs text-[#FAF6EE]">
-            <p><span className="font-ui text-[10.5px] font-bold text-[#F3DF9B] mr-1.5">06:30 PM</span> ॥ રિંગ સેરેમની ॥</p>
-          </BlurReveal>
-          <BlurReveal delay={0.6} className="font-guj-serif text-[11.5px] sm:text-xs text-[#FAF6EE]">
-            <p><span className="font-ui text-[10.5px] font-bold text-[#F3DF9B] mr-1.5">07:00 PM</span> ॥ સંગીત સંધ્યા ॥</p>
-          </BlurReveal>
-          <BlurReveal delay={0.85} className="font-guj-serif text-[11.5px] sm:text-xs text-[#FAF6EE]">
-            <p><span className="font-ui text-[10.5px] font-bold text-[#F3DF9B] mr-1.5">07:30 PM</span> ॥ ડિનર ॥</p>
-          </BlurReveal>
-
-          <BlurReveal delay={1.15} className="mt-1.5">
-            <p className="font-guj-sans text-[10.5px] leading-snug text-[#E2E8F0] max-w-[330px] mx-auto drop-shadow">
+          <SceneLine show={showText} delay={1.85} className="mt-1.5">
+            <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#E2E8F0] max-w-[290px] mx-auto drop-shadow">
               {VENUES.sangeet.guj}
             </p>
-            <div className="mt-2 flex flex-wrap gap-2 justify-center">
+          </SceneLine>
+          <SceneLine show={showText} delay={2.2}>
+            <div className="mt-2 flex flex-nowrap gap-1.5 justify-center">
               <a
                 href={VENUES.sangeet.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#C89B25] via-[#F3DF9B] to-[#C89B25] px-3 py-1 text-[10.5px] font-ui font-bold text-[#070E20] shadow-md"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#C89B25] via-[#F3DF9B] to-[#C89B25] px-2.5 py-1 text-[9.5px] font-ui font-bold text-[#070E20] shadow-md"
               >
-                <MapPin className="w-3 h-3" /> Google Maps
+                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
               </a>
               <a
                 href={getGoogleCalendarUrl(CALENDAR_EVENTS.sangeet)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1 rounded-full border border-[#D4AF37]/75 bg-[#070E20]/70 px-3 py-1 text-[10.5px] font-ui font-semibold text-[#F3DF9B] backdrop-blur-sm"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#D4AF37]/75 bg-[#070E20]/70 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#F3DF9B] backdrop-blur-sm"
               >
-                <CalendarPlus className="w-3 h-3" /> Calendar
+                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
               </a>
             </div>
-          </BlurReveal>
+          </SceneLine>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -858,10 +919,16 @@ export function SceneSangeet() {
 /* SCENE 4: MANGLIK PRASANGO / MAMERU (Exact Animated Video Backdrop)         */
 /* -------------------------------------------------------------------------- */
 export function SceneManglik() {
+  const [showText, setShowText] = useState(false);
+
   return (
     <div className="relative flex w-full items-center justify-center p-0">
-      <div className="relative w-full aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#EBF1E6] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center overflow-hidden flex flex-col justify-start">
-        {/* Exact animated heritage arch + peacocks + floral garden video */}
+      <motion.div
+        onViewportEnter={() => setShowText(true)}
+        viewport={{ once: true, amount: 0.42 }}
+        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#EBF1E6] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center overflow-hidden flex flex-col justify-start"
+      >
+        {/* Clean animated heritage arch + peacocks + floral garden video (no placeholder text) */}
         <video
           src="/assets/manglik-mameru-bg.mp4"
           autoPlay
@@ -870,61 +937,56 @@ export function SceneManglik() {
           playsInline
           className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Soft sage-ivory center veil matching video background so our Gujarati details sit cleanly */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[22%] bottom-[28%] left-[12%] right-[12%] rounded-3xl"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(235,241,230,0.98) 58%, rgba(235,241,230,0.88) 82%, transparent 100%)',
-          }}
-        />
 
-        {/* Typography nestled cleanly in the open center arch space */}
-        <div className="relative z-10 px-11 pt-[24%] pb-8 text-center">
-          <BlurReveal delay={0.2}>
-            <h2 className="font-guj-serif text-lg sm:text-xl font-bold text-[#1E3A2F]">
+        {/* Typography centered cleanly inside the open arch — revealed strictly one line at a time */}
+        <div className="relative z-10 px-12 pt-[36%] pb-8 text-center">
+          <SceneLine show={showText} delay={0.1}>
+            <h2 className="font-guj-serif text-[15px] sm:text-[17px] font-bold text-[#1E3A2F]">
               ॥ માંગલિક પ્રસંગો ॥
             </h2>
-            <p className="mt-0.5 font-guj-serif text-xs font-semibold text-[#6D3B32]">
+          </SceneLine>
+          <SceneLine show={showText} delay={0.45}>
+            <p className="mt-0.5 font-guj-serif text-[11px] font-semibold text-[#6D3B32]">
               સોમવાર, ૨૫.૦૧.૨૦૨૭
             </p>
-            <GoldDivider className="my-1.5 w-28 mx-auto" tone="maroon" />
-          </BlurReveal>
+            <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
+          </SceneLine>
 
-          <div className="space-y-1 font-guj-serif text-[11.5px] sm:text-[12.5px] text-[#2B3E34]">
-            <BlurReveal delay={0.5}><p className="font-semibold">ગણેશ સ્થાપના — સવારે ૦૭:૦૦ કલાકે</p></BlurReveal>
-            <BlurReveal delay={0.8}><p className="font-semibold">મંડપ મુહૂર્ત — સવારે ૦૭:૩૦ કલાકે</p></BlurReveal>
-            <BlurReveal delay={1.1}><p className="font-semibold text-[#8E2440]">મામેરું — સવારે ૧૦:૦૦ કલાકે</p></BlurReveal>
+          <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#2B3E34]">
+            <SceneLine show={showText} delay={0.8}><p className="font-semibold">ગણેશ સ્થાપના — સવારે ૦૭:૦૦ કલાકે</p></SceneLine>
+            <SceneLine show={showText} delay={1.15}><p className="font-semibold">મંડપ મુહૂર્ત — સવારે ૦૭:૩૦ કલાકે</p></SceneLine>
+            <SceneLine show={showText} delay={1.5}><p className="font-semibold text-[#8E2440]">મામેરું — સવારે ૧૦:૦૦ કલાકે</p></SceneLine>
           </div>
 
-          <GoldDivider className="my-1.5 w-28 mx-auto" tone="maroon" />
+          <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
 
-          <BlurReveal delay={1.35}>
-            <p className="font-guj-sans text-[10px] sm:text-[11px] leading-snug text-[#2B3E34] max-w-[235px] mx-auto">
+          <SceneLine show={showText} delay={1.85}>
+            <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#2B3E34] max-w-[225px] mx-auto">
               {VENUES.manglik.guj}
             </p>
-            <div className="mt-2.5 flex flex-nowrap gap-1.5 justify-center">
+          </SceneLine>
+          <SceneLine show={showText} delay={2.2}>
+            <div className="mt-2 flex flex-nowrap gap-1.5 justify-center">
               <a
                 href={VENUES.manglik.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#1E3A2F] px-3 py-1 text-[10.5px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#152B22]"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#1E3A2F] px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#152B22]"
               >
-                <MapPin className="w-3 h-3 shrink-0" /> Google Maps
+                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
               </a>
               <a
                 href={getGoogleCalendarUrl(CALENDAR_EVENTS.manglik)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FAF4EC]/95 px-3 py-1 text-[10.5px] font-ui font-semibold text-[#1E3A2F]"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FAF4EC]/95 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#1E3A2F]"
               >
-                <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
+                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
               </a>
             </div>
-          </BlurReveal>
+          </SceneLine>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -933,10 +995,14 @@ export function SceneManglik() {
 /* SCENE 5: HALDI — SHADES OF BLUE (Blue & Marigold Yellow Full-Bleed)        */
 /* -------------------------------------------------------------------------- */
 export function SceneHaldi() {
+  const [showText, setShowText] = useState(false);
+
   return (
     <div className="relative flex w-full items-center justify-center p-0">
-      <div
-        className="relative w-full aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
+      <motion.div
+        onViewportEnter={() => setShowText(true)}
+        viewport={{ once: true, amount: 0.42 }}
+        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
           WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -976,51 +1042,54 @@ export function SceneHaldi() {
           </motion.svg>
         ))}
 
-        {/* Typography nestled cleanly in the upper open blue sky (couple faces 100% clear below) */}
-        <div className="relative z-10 px-6 pt-[21%] pb-4 text-center">
-          <BlurReveal delay={0.15}>
-            <h2 className="font-guj-serif text-lg sm:text-xl font-bold text-[#FEF08A] drop-shadow">
+        {/* Typography centered cleanly below the hanging dholaks — revealed strictly one line at a time */}
+        <div className="relative z-10 px-6 pt-[32%] pb-4 text-center">
+          <SceneLine show={showText} delay={0.1}>
+            <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#FEF08A] drop-shadow">
               ॥ હલ્દી — SHADES OF BLUE ॥
             </h2>
-            <p className="mt-0.5 font-guj-sans text-[11px] sm:text-xs text-[#BFDBFE] font-medium">
+          </SceneLine>
+          <SceneLine show={showText} delay={0.45}>
+            <p className="mt-0.5 font-guj-sans text-[10px] sm:text-[11px] text-[#BFDBFE] font-medium">
               થીમ : શેડ્સ ઓફ બ્લુ (Dress Code: Shades of Blue)
             </p>
-          </BlurReveal>
+            <GoldDivider className="my-1.5 w-24 mx-auto" tone="blue" />
+          </SceneLine>
 
-          <GoldDivider className="my-1.5 w-28 mx-auto" tone="blue" />
-
-          <BlurReveal delay={0.45} className="font-guj-serif text-xs sm:text-[13px] text-[#FEF08A]">
+          <SceneLine show={showText} delay={0.8} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FEF08A]">
             <p className="font-bold">બપોરે ૧૧:૦૦ કલાકે</p>
-          </BlurReveal>
-          <BlurReveal delay={0.75} className="font-guj-serif text-xs sm:text-[13px] text-[#F8FAFC]">
+          </SceneLine>
+          <SceneLine show={showText} delay={1.15} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#F8FAFC]">
             <p className="font-semibold">॥ ભોજન સમારંભ ॥ બપોરે ૧૨:૦૦ કલાકે</p>
-          </BlurReveal>
+          </SceneLine>
 
-          <BlurReveal delay={1.05} className="mt-1.5">
-            <p className="font-guj-sans text-[10.5px] leading-snug text-[#E2E8F0] max-w-[300px] mx-auto drop-shadow">
+          <SceneLine show={showText} delay={1.5} className="mt-1.5">
+            <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#E2E8F0] max-w-[270px] mx-auto drop-shadow">
               {VENUES.haldi.guj}
             </p>
+          </SceneLine>
+          <SceneLine show={showText} delay={1.85}>
             <div className="mt-2 flex flex-nowrap gap-1.5 justify-center">
               <a
                 href={VENUES.haldi.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FDE047] to-[#F59E0B] px-3 py-1 text-[10.5px] font-ui font-bold text-[#0F2340] shadow-md"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FDE047] to-[#F59E0B] px-2.5 py-1 text-[9.5px] font-ui font-bold text-[#0F2340] shadow-md"
               >
-                <MapPin className="w-3 h-3 shrink-0" /> Google Maps
+                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
               </a>
               <a
                 href={getGoogleCalendarUrl(CALENDAR_EVENTS.haldi)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#60A5FA]/65 bg-[#13294B]/80 px-3 py-1 text-[10.5px] font-ui font-semibold text-[#DBEAFE] backdrop-blur-sm"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#60A5FA]/65 bg-[#13294B]/80 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#DBEAFE] backdrop-blur-sm"
               >
-                <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
+                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
               </a>
             </div>
-          </BlurReveal>
+          </SceneLine>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -1029,9 +1098,15 @@ export function SceneHaldi() {
 /* SCENE 6: SHUBH LAGNOTSHAV — THE WEDDING (Full-Bleed Mandap & Varmala)      */
 /* -------------------------------------------------------------------------- */
 export function SceneWedding() {
+  const [showText, setShowText] = useState(false);
+
   return (
     <div className="relative flex w-full items-center justify-center p-0">
-      <div className="relative w-full aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden">
+      <motion.div
+        onViewportEnter={() => setShowText(true)}
+        viewport={{ once: true, amount: 0.42 }}
+        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
+      >
         {/* Full-bleed Carved Sandstone Mandap Arch + Varmala & Havan — floral garland drops in gently */}
         <motion.img
           initial={{ y: -32, opacity: 0.75 }}
@@ -1072,63 +1147,66 @@ export function SceneWedding() {
           </motion.svg>
         ))}
 
-        {/* Typography nestled cleanly in the open upper ivory arch below the floral toran */}
-        <div className="relative z-10 px-12 pt-[21%] pb-4 text-center">
-          <BlurReveal delay={0.15}>
-            <h2 className="font-guj-serif text-base sm:text-lg font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
+        {/* Typography nestled cleanly in the open ivory arch below the floral toran */}
+        <div className="relative z-10 px-13 pt-[28%] pb-4 text-center">
+          <SceneLine show={showText} delay={0.1}>
+            <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
               ॥ શુભ લગ્નોત્સવ ॥
             </h2>
-            <p className="font-guj-serif text-[11.5px] font-semibold text-[#6D3B32]">
+          </SceneLine>
+          <SceneLine show={showText} delay={0.45}>
+            <p className="font-guj-serif text-[10.5px] font-semibold text-[#6D3B32]">
               મંગળવાર, ૨૬.૦૧.૨૦૨૭
             </p>
-          </BlurReveal>
+            <GoldDivider className="my-1 w-20 mx-auto" tone="maroon" />
+          </SceneLine>
 
-          <GoldDivider className="my-1 w-24 mx-auto" tone="maroon" />
-
-          <div className="space-y-0.5 font-guj-serif text-[10.5px] sm:text-xs text-[#5A3530]">
-            <BlurReveal delay={0.45}>
+          <div className="space-y-0.5 font-guj-serif text-[9.5px] sm:text-[10.5px] text-[#5A3530]">
+            <SceneLine show={showText} delay={0.8}>
               <p>
                 <span className="font-bold text-[#8E2440]">॥ જાન પ્રસ્થાન ॥</span> સવારે ૦૮:૩૦ કલાકે{' '}
-                <span className="block font-guj-sans text-[9.5px] text-[#7B4B20]">(થી: કર્મચારી નગર, નારણપુરા)</span>
+                <span className="block font-guj-sans text-[8.5px] text-[#7B4B20]">(થી: કર્મચારી નગર, નારણપુરા)</span>
               </p>
-            </BlurReveal>
-            <BlurReveal delay={0.75}>
+            </SceneLine>
+            <SceneLine show={showText} delay={1.15}>
               <p>
                 <span className="font-bold text-[#8E2440]">॥ ભોજન સમારંભ ॥</span> બપોરે ૧૧:૩૦ કલાકે
               </p>
-            </BlurReveal>
-            <BlurReveal delay={1.05}>
+            </SceneLine>
+            <SceneLine show={showText} delay={1.5}>
               <p>
                 <span className="font-bold text-[#8E2440]">॥ હસ્ત મેળાપ ॥</span> બપોરે ૧૨:૩૯ કલાકે
               </p>
-            </BlurReveal>
+            </SceneLine>
           </div>
 
-          <BlurReveal delay={1.3} className="mt-1">
-            <p className="font-guj-sans text-[9.5px] leading-snug text-[#5A3530] max-w-[235px] mx-auto">
+          <SceneLine show={showText} delay={1.85} className="mt-1">
+            <p className="font-guj-sans text-[8.8px] sm:text-[9.5px] leading-snug text-[#5A3530] max-w-[215px] mx-auto">
               {VENUES.wedding.guj}
             </p>
+          </SceneLine>
+          <SceneLine show={showText} delay={2.2}>
             <div className="mt-1.5 flex flex-nowrap gap-1.5 justify-center">
               <a
                 href={VENUES.wedding.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-3 py-1 text-[10px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
               >
-                <MapPin className="w-3 h-3 shrink-0" /> Google Maps
+                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
               </a>
               <a
                 href={getGoogleCalendarUrl(CALENDAR_EVENTS.wedding)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FFFDF9]/90 px-3 py-1 text-[10px] font-ui font-semibold text-[#6D3B32]"
+                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FFFDF9]/90 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#6D3B32]"
               >
-                <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
+                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
               </a>
             </div>
-          </BlurReveal>
+          </SceneLine>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -1217,7 +1295,7 @@ export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
 
   return (
     <div className="relative flex w-full items-center justify-center p-0">
-      <div className="relative w-full min-h-[600px] sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-5 pt-12 pb-12 sm:py-8 sm:px-7 text-center flex flex-col justify-center overflow-hidden">
+      <div className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-5 pt-12 pb-12 sm:py-8 sm:px-7 text-center flex flex-col justify-center overflow-hidden">
         {/* Subtle heritage archway background behind RSVP feathered at top */}
         <img
           src="/assets/royal-peacock-elephant-arch.jpg"

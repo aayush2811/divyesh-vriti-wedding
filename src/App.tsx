@@ -40,7 +40,7 @@ function ScrollTransitionSection({
   );
 
   return (
-    <section id={id} ref={ref} className="relative">
+    <section id={id} ref={ref} className="relative snap-start snap-always">
       <motion.div style={{ y, opacity }} className="will-change-transform">
         {children}
       </motion.div>

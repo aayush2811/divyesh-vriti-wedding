@@ -31,6 +31,12 @@
     overflow-x: hidden;
   }
 
+  @media (max-width: 639px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
+  }
+
   body {
     overflow-x: hidden;
     font-family: var(--font-guj-sans);
