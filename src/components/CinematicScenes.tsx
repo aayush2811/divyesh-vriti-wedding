@@ -583,8 +583,8 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
             <polyline points="12,0 200,394 388,0" fill="none" stroke="#F3DF9B" strokeWidth="1" opacity="0.6" />
           </svg>
 
-          <div className="absolute inset-x-0 top-14 sm:top-10 px-6 text-center">
-            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-guj-serif text-[11px] sm:text-xs tracking-wide text-[#F3DF9B] font-semibold drop-shadow">
+          <div className="absolute inset-x-0 top-10 sm:top-8 px-4 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 font-guj-serif text-[13px] sm:text-sm tracking-wide text-[#F3DF9B] font-bold drop-shadow">
               <span>॥ શ્રી આદિનાથાય નમઃ ॥</span>
               <span className="text-[#D4AF37]">•</span>
               <span>॥ શ્રી ગણેશાય નમઃ ॥</span>
