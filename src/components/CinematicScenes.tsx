@@ -1112,7 +1112,7 @@ export function SceneHaldi() {
         <div className="relative z-10 px-6 pt-[29%] pb-4 text-center">
           <SceneLine show={showText} delay={0.1}>
             <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#FEF08A] drop-shadow">
-              ॥ હલ્દી ॥
+              ॥ મામેરું / હલ્દી ॥
             </h2>
           </SceneLine>
           <SceneLine show={showText} delay={0.45}>
@@ -1190,110 +1190,80 @@ export function SceneWedding() {
         viewport={{ once: true, amount: 0.35 }}
         className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
       >
-        {/* Full-bleed Carved Sandstone Mandap Arch + Varmala & Havan — floral garland drops in gently */}
-        <motion.img
-          initial={{ y: -32, opacity: 0.75 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-          src="/assets/wedding-mandap-full.jpg"
-          alt="Gujarati wedding varmala and sacred havan inside carved sandstone mandap"
+          {/* Animated Heritage Ganesha, Sandstone Pillars & Peacock Garden Video */}
+        <video
+          src="/assets/wedding-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
           className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
-          style={{
-            maskImage: 'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%)',
-          }}
         />
 
-        {/* Swaying brass temple bells & marigold-pearl tassels hanging from the mandap arch */}
-        {[
-          { left: '20%', top: '23%', h: 52, dur: 3.6, delay: 0.0 },
-          { left: '28%', top: '18%', h: 42, dur: 4.1, delay: 0.5 },
-          { left: '72%', top: '18%', h: 42, dur: 3.9, delay: 0.8 },
-          { left: '80%', top: '23%', h: 52, dur: 3.7, delay: 0.3 },
-        ].map((b, idx) => (
-          <motion.svg
-            key={idx}
-            viewBox="0 0 24 54"
-            aria-hidden="true"
-            style={{ left: b.left, top: b.top, height: b.h, transformOrigin: 'top center' }}
-            animate={{ rotate: [-6, 6, -6] }}
-            transition={{ duration: b.dur, delay: b.delay, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute w-5 -translate-x-1/2 drop-shadow-[0_2px_4px_rgba(90,53,48,0.3)]"
-          >
-            <line x1="12" y1="0" x2="12" y2="30" stroke="#B68438" strokeWidth="1.2" opacity="0.85" />
-            <circle cx="12" cy="10" r="3.2" fill="#F59E0B" />
-            <circle cx="12" cy="20" r="2.6" fill="#F43F5E" opacity="0.85" />
-            <path d="M12 28 C8 28, 6 35, 5 42 H19 C18 35, 16 28, 12 28 Z" fill="#C89B25" stroke="#8B5A12" strokeWidth="0.9" />
-            <circle cx="12" cy="44" r="2" fill="#8B5A12" />
-            <circle cx="12" cy="49" r="1.4" fill="#FAF4EC" stroke="#B68438" strokeWidth="0.6" />
-          </motion.svg>
-        ))}
+          {/* Typography nestled cleanly in the open ivory space below the golden Ganesha emblem */}
+          <div className="relative z-10 px-12 pt-[21%] pb-8 text-center">
+            <SceneLine show={showText} delay={0.1}>
+              <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
+                ॥ શુભ લગ્નોત્સવ ॥
+              </h2>
+            </SceneLine>
+            <SceneLine show={showText} delay={0.45}>
+              <p className="font-guj-serif text-[10.5px] font-semibold text-[#6D3B32]">
+                મંગળવાર, ૨૬.૦૧.૨૦૨૭
+              </p>
+              <GoldDivider className="my-1 w-20 mx-auto" tone="maroon" />
+            </SceneLine>
 
-        {/* Typography nestled cleanly in the open ivory arch below the floral toran */}
-        <div className="relative z-10 px-13 pt-[28%] pb- text-center">
-          <SceneLine show={showText} delay={0.1}>
-            <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
-              ॥ શુભ લગ્નોત્સવ ॥
-            </h2>
-          </SceneLine>
-          <SceneLine show={showText} delay={0.45}>
-            <p className="font-guj-serif text-[10.5px] font-semibold text-[#6D3B32]">
-              મંગળવાર, ૨૬.૦૧.૨૦૨૭
-            </p>
-            <GoldDivider className="my-1 w-20 mx-auto" tone="maroon" />
-          </SceneLine>
+            <div className="space-y-0.5 font-guj-serif text-[9.5px] sm:text-[10.5px] text-[#5A3530]">
+              <SceneLine show={showText} delay={0.8}>
+                <p>
+                  <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે{' '}
+                  <span className="block font-guj-sans text-[8.5px] text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
+                </p>
+              </SceneLine>
+              <SceneLine show={showText} delay={1.05}>
+                <p>
+                  <span className="font-bold text-[#8E2440]">વરમાળા</span> — સવારે ૧૧:૦૦ કલાકે
+                </p>
+              </SceneLine>
+              <SceneLine show={showText} delay={1.3}>
+                <p>
+                  <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — બપોરે ૧૧:૩૦ કલાકે
+                </p>
+              </SceneLine>
+              <SceneLine show={showText} delay={1.55}>
+                <p>
+                  <span className="font-bold text-[#8E2440]">હસ્ત મેળાપ</span> — બપોરે ૧૨:૩૯ કલાકે
+                </p>
+              </SceneLine>
+            </div>
 
-          <div className="space-y-0.5 font-guj-serif text-[9.5px] sm:text-[10.5px] text-[#5A3530]">
-            <SceneLine show={showText} delay={0.8}>
-              <p>
-                <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે{' '}
-                <span className="block font-guj-sans text-[8.5px] text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
+            <SceneLine show={showText} delay={1.85} className="mt-1">
+              <p className="font-guj-sans text-[8.8px] sm:text-[9.5px] leading-snug text-[#5A3530] max-w-[215px] mx-auto">
+                {VENUES.wedding.guj}
               </p>
             </SceneLine>
-            <SceneLine show={showText} delay={1.05}>
-              <p>
-                <span className="font-bold text-[#8E2440]">વરમાળા</span> — સવારે ૧૧:૦૦ કલાકે
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.3}>
-              <p>
-                <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — બપોરે ૧૧:૩૦ કલાકે
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.55}>
-              <p>
-                <span className="font-bold text-[#8E2440]">હસ્ત મેળાપ</span> — બપોરે ૧૨:૩૯ કલાકે
-              </p>
+            <SceneLine show={showText} delay={2.2}>
+              <div className="mt-1.5 flex flex-nowrap gap-1.5 justify-center">
+                <a
+                  href={VENUES.wedding.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
+                >
+                  <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
+                </a>
+                <a
+                  href={getGoogleCalendarUrl(CALENDAR_EVENTS.wedding)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FFFDF9]/90 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#6D3B32]"
+                >
+                  <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
+                </a>
+              </div>
             </SceneLine>
           </div>
-
-          <SceneLine show={showText} delay={1.85} className="mt-1">
-            <p className="font-guj-sans text-[8.8px] sm:text-[9.5px] leading-snug text-[#5A3530] max-w-[215px] mx-auto">
-              {VENUES.wedding.guj}
-            </p>
-          </SceneLine>
-          <SceneLine show={showText} delay={2.2}>
-            <div className="mt-1.5 flex flex-nowrap gap-1.5 justify-center">
-              <a
-                href={VENUES.wedding.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
-              >
-                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
-              </a>
-              <a
-                href={getGoogleCalendarUrl(CALENDAR_EVENTS.wedding)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FFFDF9]/90 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#6D3B32]"
-              >
-                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
-              </a>
-            </div>
-          </SceneLine>
-        </div>
       </motion.div>
     </div>
   );
