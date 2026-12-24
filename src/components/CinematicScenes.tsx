@@ -935,21 +935,18 @@ export function SceneSangeet() {
 
           <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
             <SceneLine show={showText} delay={0.8}>
-              <p className="flex items-baseline justify-center gap-2.5">
-                <span className="w-[104px] whitespace-nowrap text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">સાંજે ૬.૩૦ કલાકે</span>
-                <span className="w-[104px] whitespace-nowrap text-left">॥ રિંગ સેરેમની ॥</span>
+              <p className="font-semibold">
+                <span className="text-[#F3DF9B]">રિંગ સેરેમની</span> — સાંજે ૬.૩૦ કલાકે
               </p>
             </SceneLine>
             <SceneLine show={showText} delay={1.15}>
-              <p className="flex items-baseline justify-center gap-2.5">
-                <span className="w-[104px] whitespace-nowrap text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">સાંજે ૭.૦૦ કલાકે</span>
-                <span className="w-[104px] whitespace-nowrap text-left">॥ સંગીત સંધ્યા ॥</span>
+              <p className="font-semibold">
+                <span className="text-[#F3DF9B]">સંગીત સંધ્યા</span> — સાંજે ૭.૦૦ કલાકે
               </p>
             </SceneLine>
             <SceneLine show={showText} delay={1.5}>
-              <p className="flex items-baseline justify-center gap-2.5">
-                <span className="w-[104px] whitespace-nowrap text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">સાંજે ૭.૩૦ કલાકે</span>
-                <span className="w-[104px] whitespace-nowrap text-left">॥ પ્રીતિ ભોજન ॥</span>
+              <p className="font-semibold">
+                <span className="text-[#F3DF9B]">પ્રીતિ ભોજન</span> — સાંજે ૭.૩૦ કલાકે
               </p>
             </SceneLine>
           </div>
@@ -1025,7 +1022,6 @@ export function SceneManglik() {
           <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#2B3E34]">
             <SceneLine show={showText} delay={0.8}><p className="font-semibold">ગણેશ સ્થાપના — સવારે ૦૭:૦૦ કલાકે</p></SceneLine>
             <SceneLine show={showText} delay={1.15}><p className="font-semibold">મંડપ મુહૂર્ત — સવારે ૦૭:૩૦ કલાકે</p></SceneLine>
-            <SceneLine show={showText} delay={1.5}><p className="font-semibold text-[#8E2440]">મામેરું — સવારે ૧૦:૦૦ કલાકે</p></SceneLine>
           </div>
 
           <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
@@ -1113,32 +1109,49 @@ export function SceneHaldi() {
         ))}
 
         {/* Typography centered cleanly below the hanging dholaks — revealed strictly one line at a time */}
-        <div className="relative z-10 px-6 pt-[32%] pb-4 text-center">
+        <div className="relative z-10 px-6 pt-[29%] pb-4 text-center">
           <SceneLine show={showText} delay={0.1}>
             <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#FEF08A] drop-shadow">
-              ॥ હલ્દી — SHADES OF BLUE ॥
+              ॥ હલ્દી ॥
             </h2>
           </SceneLine>
           <SceneLine show={showText} delay={0.45}>
             <p className="mt-0.5 font-guj-sans text-[10px] sm:text-[11px] text-[#BFDBFE] font-medium">
-              થીમ : શેડ્સ ઓફ બ્લુ (Dress Code: Shades of Blue)
+              Theme: Shades of Blue
             </p>
             <GoldDivider className="my-1.5 w-24 mx-auto" tone="blue" />
           </SceneLine>
 
-          <SceneLine show={showText} delay={0.8} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FEF08A]">
-            <p className="font-bold">બપોરે ૧૧:૦૦ કલાકે</p>
-          </SceneLine>
-          <SceneLine show={showText} delay={1.15} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#F8FAFC]">
-            <p className="font-semibold">॥ ભોજન સમારંભ ॥ બપોરે ૧૨:૦૦ કલાકે</p>
-          </SceneLine>
+          <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#F8FAFC]">
+            <SceneLine show={showText} delay={0.8}>
+              <p className="flex items-baseline justify-center gap-1.5 font-semibold">
+                <span className="w-[82px] whitespace-nowrap text-right text-[#FEF08A]">મામેરું</span>
+                <span>—</span>
+                <span className="w-[116px] whitespace-nowrap text-left">સવારે ૧૦:૦૦ કલાકે</span>
+              </p>
+            </SceneLine>
+            <SceneLine show={showText} delay={1.1}>
+              <p className="flex items-baseline justify-center gap-1.5 font-semibold">
+                <span className="w-[82px] whitespace-nowrap text-right text-[#FEF08A]">હલ્દી</span>
+                <span>—</span>
+                <span className="w-[116px] whitespace-nowrap text-left">બપોરે ૧૧:૦૦ કલાકે</span>
+              </p>
+            </SceneLine>
+            <SceneLine show={showText} delay={1.4}>
+              <p className="flex items-baseline justify-center gap-1.5 font-semibold">
+                <span className="w-[82px] whitespace-nowrap text-right text-[#FEF08A]">ભોજન સમારંભ</span>
+                <span>—</span>
+                <span className="w-[116px] whitespace-nowrap text-left">બપોરે ૧૨:૦૦ કલાકે</span>
+              </p>
+            </SceneLine>
+          </div>
 
-          <SceneLine show={showText} delay={1.5} className="mt-1.5">
+          <SceneLine show={showText} delay={1.7} className="mt-1.5">
             <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#E2E8F0] max-w-[270px] mx-auto drop-shadow">
               {VENUES.haldi.guj}
             </p>
           </SceneLine>
-          <SceneLine show={showText} delay={1.85}>
+          <SceneLine show={showText} delay={2.0}>
             <div className="mt-2 flex flex-nowrap gap-1.5 justify-center">
               <a
                 href={VENUES.haldi.mapsUrl}
@@ -1218,7 +1231,7 @@ export function SceneWedding() {
         ))}
 
         {/* Typography nestled cleanly in the open ivory arch below the floral toran */}
-        <div className="relative z-10 px-13 pt-[28%] pb-4 text-center">
+        <div className="relative z-10 px-13 pt-[28%] pb- text-center">
           <SceneLine show={showText} delay={0.1}>
             <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
               ॥ શુભ લગ્નોત્સવ ॥
@@ -1234,18 +1247,23 @@ export function SceneWedding() {
           <div className="space-y-0.5 font-guj-serif text-[9.5px] sm:text-[10.5px] text-[#5A3530]">
             <SceneLine show={showText} delay={0.8}>
               <p>
-                <span className="font-bold text-[#8E2440]">॥ જાન પ્રસ્થાન ॥</span> સવારે ૦૮:૩૦ કલાકે{' '}
-                <span className="block font-guj-sans text-[8.5px] text-[#7B4B20]">(થી: કર્મચારી નગર, નારણપુરા)</span>
+                <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે{' '}
+                <span className="block font-guj-sans text-[8.5px] text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
               </p>
             </SceneLine>
-            <SceneLine show={showText} delay={1.15}>
+            <SceneLine show={showText} delay={1.05}>
               <p>
-                <span className="font-bold text-[#8E2440]">॥ ભોજન સમારંભ ॥</span> બપોરે ૧૧:૩૦ કલાકે
+                <span className="font-bold text-[#8E2440]">વરમાળા</span> — સવારે ૧૧:૦૦ કલાકે
               </p>
             </SceneLine>
-            <SceneLine show={showText} delay={1.5}>
+            <SceneLine show={showText} delay={1.3}>
               <p>
-                <span className="font-bold text-[#8E2440]">॥ હસ્ત મેળાપ ॥</span> બપોરે ૧૨:૩૯ કલાકે
+                <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — બપોરે ૧૧:૩૦ કલાકે
+              </p>
+            </SceneLine>
+            <SceneLine show={showText} delay={1.55}>
+              <p>
+                <span className="font-bold text-[#8E2440]">હસ્ત મેળાપ</span> — બપોરે ૧૨:૩૯ કલાકે
               </p>
             </SceneLine>
           </div>

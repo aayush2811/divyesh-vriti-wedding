@@ -36,7 +36,7 @@ export const VENUES = {
   },
   wedding: {
     name: 'Brooks Restaurant and Banquet, Mansarovar Road, Tragad, Ahmedabad',
-    guj: 'બ્રુક્સ રેસ્ટોરન્ટ એન્ડ બેન્કવેટ, માન સરોવર રોડ, કટારીયા મારુતિ સર્વિસ સ્ટેશનની બાજુમાં, ત્રાગડ, અમદાવાદ — ૩૮૨૪૭૦',
+    guj: 'બ્રુક્સ રેસ્ટોરન્ટ એન્ડ બેન્કવેટ, ત્રાગડ, અમદાવાદ — ૩૮૨૪૭૦',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=' +
       encodeURIComponent(
