@@ -917,11 +917,11 @@ export function SceneSangeet() {
         />
 
         {/* Typography & Actions centered cleanly in the open starry sky below the disco balls */}
-        <div className="relative z-10 px-6 pt-[25%] pb-4 text-center">
+        <div className="relative z-10 px-6 pt-[40%] pb-4 text-center">
           <SceneLine show={showText} delay={0.1}>
-            <p className="font-royal text-[8px] tracking-[0.22em] text-[#F3DF9B] uppercase drop-shadow">
+            {/* <p className="font-royal text-[8px] tracking-[0.22em] text-[#F3DF9B] uppercase drop-shadow">
               Vikram Samvat 2083 • Posh Vad - 2
-            </p>
+            </p> */}
             <h2 className="mt-0.5 font-guj-serif text-[15px] sm:text-[17px] font-bold gold-foil-text drop-shadow">
               ॥ સંગીત સંધ્યા / રિંગ સેરેમની ॥
             </h2>
@@ -933,15 +933,26 @@ export function SceneSangeet() {
             <GoldDivider className="my-1.5 w-24 mx-auto" tone="gold" />
           </SceneLine>
 
-          <SceneLine show={showText} delay={0.8} className="space-y-0.5 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
-            <p><span className="font-ui text-[9.5px] font-bold text-[#F3DF9B] mr-1.5">06:30 PM</span> ॥ રિંગ સેરેમની ॥</p>
-          </SceneLine>
-          <SceneLine show={showText} delay={1.15} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
-            <p><span className="font-ui text-[9.5px] font-bold text-[#F3DF9B] mr-1.5">07:00 PM</span> ॥ સંગીત સંધ્યા ॥</p>
-          </SceneLine>
-          <SceneLine show={showText} delay={1.5} className="font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
-            <p><span className="font-ui text-[9.5px] font-bold text-[#F3DF9B] mr-1.5">07:30 PM</span> ॥ ડિનર ॥</p>
-          </SceneLine>
+          <div className="space-y-0.5 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
+            <SceneLine show={showText} delay={0.8}>
+              <p className="flex items-baseline justify-center gap-2.5">
+                <span className="w-[56px] text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">06:30 PM</span>
+                <span className="w-[104px] text-left">॥ રિંગ સેરેમની ॥</span>
+              </p>
+            </SceneLine>
+            <SceneLine show={showText} delay={1.15}>
+              <p className="flex items-baseline justify-center gap-2.5">
+                <span className="w-[56px] text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">07:00 PM</span>
+                <span className="w-[104px] text-left">॥ સંગીત સંધ્યા ॥</span>
+              </p>
+            </SceneLine>
+            <SceneLine show={showText} delay={1.5}>
+              <p className="flex items-baseline justify-center gap-2.5">
+                <span className="w-[56px] text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">07:30 PM</span>
+                <span className="w-[104px] text-left">॥ પ્રીતિ ભોજન ॥</span>
+              </p>
+            </SceneLine>
+          </div>
 
           <SceneLine show={showText} delay={1.85} className="mt-1.5">
             <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#E2E8F0] max-w-[290px] mx-auto drop-shadow">

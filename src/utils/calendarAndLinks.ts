@@ -9,7 +9,7 @@ export interface WeddingCalendarEvent {
 export const VENUES = {
   sangeet: {
     name: 'Shree Jain Visa Oswal Club, Ambawadi, Ahmedabad',
-    guj: 'શ્રી જૈન વિસા ઓસવાલ ક્લબ, શ્રેયસ ફાઉન્ડેશન પાસે, મિથિલા સોસાયટીની સામે, માણેકબાગ હોલની પાછળ, શ્રેયસ ટેકરા, આંબાવાડી, અમદાવાદ ૩૮૦૦૧૫',
+    guj: 'શ્રી જૈન વિસા ઓસવાલ ક્લબ, આંબાવાડી, અમદાવાદ ૩૮૦૦૧૫',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=' +
       encodeURIComponent(
