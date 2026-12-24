@@ -777,6 +777,43 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
             </BlurReveal>
           </div>
         )}
+
+        {/* Minimal cascading scroll-down arrow indicator (Welcome page only) */}
+        {isRevealed && (
+          <motion.button
+            type="button"
+            onClick={() => document.getElementById('sangeet')?.scrollIntoView({ behavior: 'smooth' })}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 2.35 }}
+            aria-label="Scroll down to Sangeet ceremony"
+            className="absolute bottom-[19%] left-1/2 -translate-x-1/2 z-20 flex cursor-pointer flex-col items-center gap-0.5 px-3 py-1.5"
+          >
+            <span className="font-royal text-[11px] tracking-[0.3em] uppercase text-[#8E2440]/75">
+              Scroll
+            </span>
+            <div className="flex flex-col items-center -space-y-2">
+              <motion.svg
+                viewBox="0 0 24 14"
+                className="w-5 h-5 text-[#B68438]"
+                fill="none"
+                animate={{ y: [0, 4, 0], opacity: [0.35, 1, 0.35] }}
+                transition={{ duration: 1.7, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <path d="M4 3 L12 11 L20 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </motion.svg>
+              <motion.svg
+                viewBox="0 0 24 14"
+                className="w-5 h-3 text-[#8E2440]"
+                fill="none"
+                animate={{ y: [0, 4, 0], opacity: [0.25, 0.95, 0.25] }}
+                transition={{ duration: 1.7, delay: 0.25, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <path d="M4 3 L12 11 L20 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </motion.svg>
+            </div>
+          </motion.button>
+        )}
       </div>
     </motion.div>
   );
