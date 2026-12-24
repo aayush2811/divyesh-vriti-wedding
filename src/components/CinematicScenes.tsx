@@ -736,21 +736,15 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
               <GoldDivider className="my-1.5 w-28 mx-auto" tone="maroon" />
             </BlurReveal>
 
-            <BlurReveal delay={0.55}>
-              <p className="font-guj-serif text-[11px] sm:text-xs leading-[1.7] text-[#5A3530] font-medium">
-                બે હૃદય, બે પરિવાર અને એક સુંદર સફરની શરૂઆત...
-                <br />
-                શ્રી બહુચર માતાજીની અસીમ કૃપાથી તથા વડીલોના આશીર્વાદથી
-              </p>
-            </BlurReveal>
+
 
             <div className="my-3 space-y-1">
               <BlurReveal delay={0.95}>
                 <h3 className="font-guj-serif text-xl sm:text-2xl font-extrabold text-[#8E2440]">
                   ચિ. દિવ્યેશ
                 </h3>
-                <p className="font-guj-sans text-[10px] sm:text-[11px] text-[#5A3530] mt-0.5">
-                  (સુપુત્ર સૌ. ભાવિકાબેન તથા શ્રી રાકેશભાઈ કાંતિલાલ શાહ — કોબા)
+                <p className="font-guj-sans text-[12px] sm:text-[14px] text-[#5A3530] mt-0.5">
+                  (સુપુત્ર સૌ. ભાવિકાબેન તથા શ્રી રાકેશભાઈ કાંતિલાલ શાહ )
                 </p>
               </BlurReveal>
 
@@ -762,19 +756,21 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
                 <h3 className="font-guj-serif text-xl sm:text-2xl font-extrabold text-[#8E2440]">
                   ચિ. વિર્તિ
                 </h3>
-                <p className="font-guj-sans text-[10px] sm:text-[11px] text-[#5A3530] mt-0.5">
-                  (સુપુત્રી સૌ. જુગીશાબેન તથા શ્રી યતીનભાઈ ચિનુભાઈ શાહ — બહિયલ)
+                <p className="font-guj-sans text-[12px] sm:text-[14px] text-[#5A3530] mt-0.5">
+                  (સુપુત્રી સૌ. જુગીશાબેન તથા શ્રી યતીનભાઈ ચિનુભાઈ શાહ )
                 </p>
               </BlurReveal>
             </div>
 
-            <BlurReveal delay={2.0} className="border-t border-[#D4AF37]/45 pt-2.5 text-[10px] sm:text-[11px] leading-relaxed text-[#5A3530]">
+            <BlurReveal delay={2.0} className="border-t border-[#D4AF37]/45 pt-2.5 text-[11px] sm:text-[12px] leading-relaxed text-[#5A3530]">
               <p className="font-guj-serif font-semibold text-[#6D3B32]">
                 સ્વ. કાંતિલાલ ભોગીલાલ શાહ પરિવાર, ગં. સરલાબેન કાંતિલાલ શાહ
               </p>
               <p className="mt-1 font-guj-sans">
                 <span className="font-semibold text-[#6D3B32]">સ્નેહાધીન:</span>{' '}
-                શ્રી રાકેશભાઈ કાંતિલાલ શાહ, શ્રી મેહુલભાઈ કાંતિલાલ શાહ, સૌ. ભાવિકાબેન, સૌ. શિલ્પાબેન, ધ્રુવી, પૂજા
+                શ્રી રાકેશભાઈ કાંતિલાલ શાહ - સૌ. ભાવિકાબેન,
+                <br />
+                શ્રી મેહુલભાઈ કાંતિલાલ શાહ, સૌ. શિલ્પાબેન
               </p>
             </BlurReveal>
           </div>
