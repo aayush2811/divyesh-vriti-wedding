@@ -792,7 +792,7 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
             aria-label="Scroll down to Sangeet ceremony"
             className="absolute bottom-[19%] left-1/2 -translate-x-1/2 z-20 flex cursor-pointer flex-col items-center gap-0.5 px-3 py-1.5"
           >
-            <span className="font-royal text-[11px] tracking-[0.3em] uppercase text-[#8E2440]/75">
+            <span className="font-royal text-[11px] font-semibold tracking-[0.3em] uppercase text-[#8E2440]">
               Scroll
             </span>
             <div className="flex flex-col items-center -space-y-2">
@@ -933,34 +933,34 @@ export function SceneSangeet() {
             <GoldDivider className="my-1.5 w-24 mx-auto" tone="gold" />
           </SceneLine>
 
-          <div className="space-y-0.5 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
+          <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
             <SceneLine show={showText} delay={0.8}>
               <p className="flex items-baseline justify-center gap-2.5">
-                <span className="w-[56px] text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">06:30 PM</span>
-                <span className="w-[104px] text-left">॥ રિંગ સેરેમની ॥</span>
+                <span className="w-[104px] whitespace-nowrap text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">સાંજે ૬.૩૦ કલાકે</span>
+                <span className="w-[104px] whitespace-nowrap text-left">॥ રિંગ સેરેમની ॥</span>
               </p>
             </SceneLine>
             <SceneLine show={showText} delay={1.15}>
               <p className="flex items-baseline justify-center gap-2.5">
-                <span className="w-[56px] text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">07:00 PM</span>
-                <span className="w-[104px] text-left">॥ સંગીત સંધ્યા ॥</span>
+                <span className="w-[104px] whitespace-nowrap text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">સાંજે ૭.૦૦ કલાકે</span>
+                <span className="w-[104px] whitespace-nowrap text-left">॥ સંગીત સંધ્યા ॥</span>
               </p>
             </SceneLine>
             <SceneLine show={showText} delay={1.5}>
               <p className="flex items-baseline justify-center gap-2.5">
-                <span className="w-[56px] text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">07:30 PM</span>
-                <span className="w-[104px] text-left">॥ પ્રીતિ ભોજન ॥</span>
+                <span className="w-[104px] whitespace-nowrap text-right font-ui text-[9.5px] font-bold text-[#F3DF9B] tabular-nums">સાંજે ૭.૩૦ કલાકે</span>
+                <span className="w-[104px] whitespace-nowrap text-left">॥ પ્રીતિ ભોજન ॥</span>
               </p>
             </SceneLine>
           </div>
 
-          <SceneLine show={showText} delay={1.85} className="mt-1.5">
+          <SceneLine show={showText} delay={1.85} className="mt-3">
             <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#E2E8F0] max-w-[290px] mx-auto drop-shadow">
               {VENUES.sangeet.guj}
             </p>
           </SceneLine>
           <SceneLine show={showText} delay={2.2}>
-            <div className="mt-2 flex flex-nowrap gap-1.5 justify-center">
+            <div className="mt-3 flex flex-nowrap gap-1.5 justify-center">
               <a
                 href={VENUES.sangeet.mapsUrl}
                 target="_blank"
