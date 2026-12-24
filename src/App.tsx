@@ -21,19 +21,9 @@ function ScrollTransitionSection({
   children: ReactNode;
   isFirst?: boolean;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-
-  const opacity = useTransform(scrollYProgress, [0, 0.14, 0.86, 1], [0.82, 1, 1, 0.85]);
-
   return (
-    <section id={id} ref={ref} className="relative">
-      <motion.div style={{ opacity }}>
-        {children}
-      </motion.div>
+    <section id={id} className="relative">
+      {children}
     </section>
   );
 }

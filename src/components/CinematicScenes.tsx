@@ -1201,11 +1201,16 @@ export function SceneWedding() {
           loop
           muted
           playsInline
-          className="pointer-events-none absolute inset-0 w-full h-full max-h-full object-cover object-center"
-          style={{
-            maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
-          }}
+          className="pointer-events-none absolute inset-0 w-full h-full max-h-full object-cover object-center transform-gpu"
+        />
+        {/* Soft ivory top/bottom fade without CSS mask on <video> so scrolling never flickers */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#FAF4EC] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FAF4EC] to-transparent"
         />
 
         {/* Typography nestled cleanly in the open ivory space below the golden Ganesha emblem */}
