@@ -763,10 +763,13 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
             </div>
 
             <BlurReveal delay={2.0} className="border-t border-[#D4AF37]/45 pt-2.5 text-[11px] sm:text-[12px] leading-relaxed text-[#5A3530]">
-              <p className="font-guj-serif font-semibold text-[#6D3B32]">
-                <span className="font-bold text-[#6D3B32]">દર્શનાભિલાષી:</span>{' '}
-                <br />
-                સ્વ. કાંતિલાલ ભોગીલાલ શાહ, ગં. સરલાબેન કાંતિલાલ શાહ
+              <p className="font-guj-serif font-semibold text-[#6D3B32] ">
+                <span className="font-bold text-[#6D3B32] ">દર્શનાભિલાષી:</span>{' '}
+                <p >
+                  સ્વ. કાંતિલાલ ભોગીલાલ શાહ,
+                  <br />
+                  ગં. સરલાબેન કાંતિલાલ શાહ
+                </p>
               </p>
               {/* <p className="mt-1 font-guj-sans">
                 <span className="font-semibold text-[#6D3B32]">સ્નેહાધીન:</span>{' '}
