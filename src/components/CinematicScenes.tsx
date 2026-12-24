@@ -179,9 +179,8 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
         }}
         aria-label="Tap wax seal to open wedding invitation"
         style={{ perspective: '1400px' }}
-        className={`relative w-full h-[100dvh] sm:h-[min(90svh,764px)] sm:w-[calc(min(90svh,764px)*9/16)] sm:rounded-3xl overflow-hidden bg-[#420713] sm:border sm:border-[#D4AF37]/50 sm:shadow-[0_28px_70px_rgba(0,0,0,0.7)] focus:outline-none ${
-          stage === 'closed' || showMonogram ? 'cursor-pointer' : 'cursor-default'
-        }`}
+        className={`relative w-full h-[100dvh] sm:h-[min(90svh,764px)] sm:w-[calc(min(90svh,764px)*9/16)] sm:rounded-3xl overflow-hidden bg-[#420713] sm:border sm:border-[#D4AF37]/50 sm:shadow-[0_28px_70px_rgba(0,0,0,0.7)] focus:outline-none ${stage === 'closed' || showMonogram ? 'cursor-pointer' : 'cursor-default'
+          }`}
       >
         {/* Rich Gold-Dusted Embossed Floral & Lotus Damask Pattern */}
         <svg width="0" height="0" className="absolute">
@@ -391,24 +390,24 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
 
                 <motion.p
                   initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 0.9, y: 0 }}
+                  animate={{ opacity: 0.95, y: 0 }}
                   transition={{ duration: 0.9, delay: 2.75 }}
-                  className="mt-1 font-guj-serif text-[11px] tracking-wider text-[#FDE68A]/90"
+                  className="mt-1 font-script text-2xl sm:text-[26px] leading-tight text-[#F3DF9B] drop-shadow"
                 >
-                  ચિ. દિવ્યેશ &amp; ચિ. વિર્તિ
+                  Save the Date
                 </motion.p>
 
-                {/* Pinned Save-the-Date Board Photo Card with 3D Gold Pushpin */}
+                {/* Pinned Board Photo Card with 3D Gold Pushpin */}
                 <motion.div
                   initial={{ opacity: 0, y: 18, rotate: -7, scale: 0.9 }}
                   animate={{ opacity: 1, y: 0, rotate: -3, scale: 1 }}
                   transition={{ duration: 0.95, delay: 2.9, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative mt-4 mx-auto w-40 sm:w-44 rounded-[4px] bg-[#FAF4EC] p-2 pb-4 shadow-[0_16px_34px_rgba(0,0,0,0.68)] border border-[#E6D3B3]"
+                  className="relative mt-3.5 mx-auto w-40 sm:w-44 rounded-[4px] bg-[#FAF4EC] p-1.5 shadow-[0_16px_34px_rgba(0,0,0,0.68)] border border-[#E6D3B3]"
                 >
                   {/* 3D Metallic Gold Pushpin at top center */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
+                    className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
                   >
                     <div
                       className="h-4.5 w-4.5 rounded-full border border-[#F9E7A8]/80 shadow-[0_4px_8px_rgba(0,0,0,0.65)]"
@@ -420,17 +419,14 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
                     <div className="h-1.5 w-[2px] -mt-0.5 bg-gradient-to-b from-[#4A3600] to-transparent opacity-75" />
                   </div>
 
-                  {/* Cropped Couple Photo inside Polaroid Frame */}
-                  <div className="relative w-full aspect-[4/4.6] overflow-hidden rounded-[2px] bg-[#2B3322]">
+                  {/* Couple Photo inside Polaroid Frame */}
+                  <div className="relative w-full aspect-[4/4.8] overflow-hidden rounded-[2px] bg-[#E8E2D9]">
                     <img
                       src="/assets/save-the-date-pin.jpg"
-                      alt="Divyesh & Vriti Save the Date"
-                      className="w-full h-full object-cover object-[52%_18%] scale-[1.3]"
+                      alt="Divyesh & Vriti"
+                      className="w-full h-full object-cover object-[50%_22%]"
                     />
                   </div>
-                  <p className="mt-2 font-script text-[15px] leading-none text-[#5B0E1E]">
-                    Save the Date
-                  </p>
                 </motion.div>
               </motion.div>
             )}
@@ -1465,11 +1461,10 @@ export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
                         key={ev.id}
                         type="button"
                         onClick={() => toggleEvent(ev.id)}
-                        className={`flex cursor-pointer items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[10.5px] font-medium transition-colors ${
-                          checked
-                            ? 'border-[#8E2440] bg-[#8E2440]/12 text-[#8E2440]'
-                            : 'border-[#C9A26A]/60 bg-[#FFFDF9]/92 text-[#6D3B32]'
-                        }`}
+                        className={`flex cursor-pointer items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[10.5px] font-medium transition-colors ${checked
+                          ? 'border-[#8E2440] bg-[#8E2440]/12 text-[#8E2440]'
+                          : 'border-[#C9A26A]/60 bg-[#FFFDF9]/92 text-[#6D3B32]'
+                          }`}
                       >
                         {checked && <Check className="w-3 h-3 shrink-0" />}
                         <span className="truncate">{ev.label}</span>
