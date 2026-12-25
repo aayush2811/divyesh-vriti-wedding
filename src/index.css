@@ -27,8 +27,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -39,10 +37,10 @@
   }
 
   body {
-    overflow-x: hidden;
     font-family: var(--font-guj-sans);
     background-color: #F7EFE4;
     color: #4A2C2A;
+    overscroll-behavior-y: none;
   }
 }
 

@@ -179,7 +179,7 @@ export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
         }}
         aria-label="Tap wax seal to open wedding invitation"
         style={{ perspective: '1400px' }}
-        className={`relative w-full h-[100dvh] sm:h-[min(90svh,764px)] sm:w-[calc(min(90svh,764px)*9/16)] sm:rounded-3xl overflow-hidden bg-[#420713] sm:border sm:border-[#D4AF37]/50 sm:shadow-[0_28px_70px_rgba(0,0,0,0.7)] focus:outline-none ${stage === 'closed' || showMonogram ? 'cursor-pointer' : 'cursor-default'
+        className={`relative w-full h-[100svh] sm:h-[min(90svh,764px)] sm:w-[calc(min(90svh,764px)*9/16)] sm:rounded-3xl overflow-hidden bg-[#420713] sm:border sm:border-[#D4AF37]/50 sm:shadow-[0_28px_70px_rgba(0,0,0,0.7)] focus:outline-none ${stage === 'closed' || showMonogram ? 'cursor-pointer' : 'cursor-default'
           }`}
       >
         {/* Rich Gold-Dusted Embossed Floral & Lotus Damask Pattern */}
@@ -705,7 +705,7 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
       transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
       className="relative flex w-full items-center justify-center p-0"
     >
-      <div className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col items-center justify-center">
+      <div className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col items-center justify-center">
         {/* Full-screen Peacock & Elephant Heritage Archway gently descending & blooming */}
         <motion.img
           key={isRevealed ? 'arch-open' : 'arch-wait'}
@@ -714,7 +714,7 @@ export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
           transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
           src="/assets/royal-peacock-elephant-arch.jpg"
           alt="Royal Indian peacock and ceremonial painted elephants beneath carved sandstone Jharokha archway"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center transform-gpu"
           style={{
             maskImage: 'linear-gradient(to bottom, black 0%, black 90%, transparent 100%)',
             WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 90%, transparent 100%)',
@@ -833,7 +833,7 @@ export function SceneSangeet() {
       <motion.div
         onViewportEnter={() => setShowText(true)}
         viewport={{ once: true, amount: 0.35 }}
-        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#070E20] text-[#FAF6EE] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
+        className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#070E20] text-[#FAF6EE] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
           WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -993,7 +993,7 @@ export function SceneManglik() {
       <motion.div
         onViewportEnter={() => setShowText(true)}
         viewport={{ once: true, amount: 0.35 }}
-        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#EBF1E6] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center overflow-hidden flex flex-col justify-start"
+        className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#EBF1E6] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center overflow-hidden flex flex-col justify-start"
       >
         {/* Clean animated heritage arch + peacocks + floral garden video (no placeholder text) */}
         <video
@@ -1002,7 +1002,7 @@ export function SceneManglik() {
           loop
           muted
           playsInline
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center transform-gpu"
         />
 
         {/* Typography centered cleanly inside the open arch — revealed strictly one line at a time */}
@@ -1068,7 +1068,7 @@ export function SceneManglik() {
           <motion.div
             onViewportEnter={() => setShowText(true)}
             viewport={{ once: true, amount: 0.35 }}
-            className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
+            className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
             style={{
               maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
               WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
@@ -1191,7 +1191,7 @@ export function SceneManglik() {
                       <motion.div
                         onViewportEnter={() => setShowText(true)}
                         viewport={{ once: true, amount: 0.35 }}
-                        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
+                        className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
                       >
                         {/* Soft Vintage Pastel Rose & Peacock Pavilion Backdrop */}
                         <img
@@ -1392,7 +1392,7 @@ export function SceneManglik() {
                               <motion.div
                                 onViewportEnter={() => setShowRsvp(true)}
                                 viewport={{ once: true, amount: 0.18 }}
-                                className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-6 pt-[13%] pb-[28%] sm:px-7 text-center flex flex-col justify-start overflow-hidden"
+                                className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-6 pt-[13%] pb-[28%] sm:px-7 text-center flex flex-col justify-start overflow-hidden"
                               >
                                 {/* Animated Floral Garden & Pastel Sky Video Background */}
                                 <video
@@ -1401,7 +1401,7 @@ export function SceneManglik() {
                                   loop
                                   muted
                                   playsInline
-                                  className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+                                  className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center transform-gpu"
                                 />
 
                                 <div className="relative z-10">
@@ -1416,7 +1416,7 @@ export function SceneManglik() {
                                       ].map((u) => (
                                         <div
                                           key={u.l}
-                                          className="rounded-xl border border-[#D4AF37]/55 bg-[#FFFDF9]/90 backdrop-blur-sm py-1.5 text-center shadow-sm"
+                                          className="rounded-xl border border-[#D4AF37]/55 bg-[#FFFDF9]/95 py-1.5 text-center shadow-sm"
                                         >
                                           <span className="block font-royal text-base sm:text-lg font-bold text-[#8E2440] tabular-nums">
                                             {String(u.v).padStart(2, '0')}
@@ -1439,7 +1439,7 @@ export function SceneManglik() {
                                   {/* Step 3: RSVP Form or Confirmed Card */}
                                   <SceneLine show={showRsvp} delay={0.7}>
                                     {submittedRsvp ? (
-                                      <div className="rounded-2xl border border-[#D4AF37]/60 bg-[#FFFDF9]/92 backdrop-blur-sm p-3.5 text-center shadow-sm space-y-2">
+                                      <div className="rounded-2xl border border-[#D4AF37]/60 bg-[#FFFDF9]/95 p-3.5 text-center shadow-sm space-y-2">
                                         <p className="font-guj-serif text-sm font-bold text-[#15803D]">
                                           ✓ આભાર, {submittedRsvp.name}!
                                         </p>
@@ -1473,10 +1473,10 @@ export function SceneManglik() {
                                             if (error) setError('');
                                           }}
                                           placeholder="Your Name / આપનું નામ"
-                                          className="w-full rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-2 text-xs sm:text-sm text-[#4A2C2A] placeholder:text-[#9C7B7E] focus:outline-none focus:border-[#8E2440]"
+                                          className="w-full rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/95 px-3 py-2 text-xs sm:text-sm text-[#4A2C2A] placeholder:text-[#9C7B7E] focus:outline-none focus:border-[#8E2440]"
                                         />
 
-                                        <div className="flex items-center justify-between rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-1.5">
+                                        <div className="flex items-center justify-between rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/95 px-3 py-1.5">
                                           <span className="flex items-center gap-1.5 text-xs font-medium text-[#6D3B32]">
                                             <Users className="w-3.5 h-3.5 text-[#B68438]" /> Guests: {guests}
                                           </span>
