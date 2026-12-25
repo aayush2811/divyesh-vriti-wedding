@@ -1212,7 +1212,7 @@ export function SceneManglik() {
                         />
 
                           {/* Typography centered cleanly below the golden Ganesha emblem and between sandstone pillars */}
-                          <div className="relative z-10 px-10 pt-[21%] pb-4 text-center">
+                          <div className="relative z-10 px-10 pt-[31%] pb-4 text-center">
                             <SceneLine show={showText} delay={0.1}>
                                 <h2 className="font-guj-serif text-[17px] sm:text-[19px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
                                   ॥ શુભ લગ્નોત્સવ ॥
