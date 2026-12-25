@@ -1209,7 +1209,7 @@ export function SceneManglik() {
                         />
 
                           {/* Typography centered cleanly in the open pastel rose sky above the peacock pavilion */}
-                          <div className="relative z-10 px-6 pt-[27%] pb-4 text-center">
+                          <div className="relative z-10 px-6 pt-[23%] pb-4 text-center">
                             <SceneLine show={showText} delay={0.1}>
                                 <h2 className="font-guj-serif text-[17px] sm:text-[19px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
                                   ॥ શુભ લગ્નોત્સવ ॥
@@ -1219,14 +1219,14 @@ export function SceneManglik() {
                                 <p className="font-guj-serif text-[12.5px] sm:text-[13.5px] font-bold text-[#6D3B32]">
                                   મંગળવાર, ૨૬.૦૧.૨૦૨૭
                                 </p>
-                                <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
+                                <GoldDivider className="my-2.5 w-24 mx-auto" tone="maroon" />
                             </SceneLine>
 
-                              <div className="space-y-1 font-guj-serif text-[11.5px] sm:text-[12.5px] font-bold text-[#5A3530]">
+                              <div className="space-y-2.5 font-guj-serif text-[11.5px] sm:text-[12.5px] font-bold text-[#5A3530]">
                                 <SceneLine show={showText} delay={0.8}>
                                   <p>
                                     <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે{' '}
-                                    <span className="block font-guj-sans text-[10px] sm:text-[10.5px] font-semibold text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
+                                    <span className="mt-1 block font-guj-sans text-[10px] sm:text-[10.5px] font-semibold text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
                                   </p>
                                 </SceneLine>
                                 <SceneLine show={showText} delay={1.05}>
