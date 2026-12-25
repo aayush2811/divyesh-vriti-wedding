@@ -922,61 +922,61 @@ export function SceneSangeet() {
             {/* <p className="font-royal text-[8px] tracking-[0.22em] text-[#F3DF9B] uppercase drop-shadow">
               Vikram Samvat 2083 • Posh Vad - 2
             </p> */}
-            <h2 className="mt-0.5 font-guj-serif text-[15px] sm:text-[17px] font-bold gold-foil-text drop-shadow">
-              ॥ સંગીત સંધ્યા / રિંગ સેરેમની ॥
-            </h2>
+              <h2 className="mt-0.5 font-guj-serif text-[17px] sm:text-[19px] font-bold gold-foil-text drop-shadow">
+                ॥ સંગીત સંધ્યા / રિંગ સેરેમની ॥
+              </h2>
           </SceneLine>
           <SceneLine show={showText} delay={0.45}>
-            <p className="font-guj-serif text-[11px] font-semibold text-[#FFFBEB]">
-              રવિવાર, ૨૪.૦૧.૨૦૨૭
-            </p>
-            <GoldDivider className="my-1.5 w-24 mx-auto" tone="gold" />
+              <p className="font-guj-serif text-[12.5px] sm:text-[13.5px] font-bold text-[#FFFBEB]">
+                રવિવાર, ૨૪.૦૧.૨૦૨૭
+              </p>
+              <GoldDivider className="my-1.5 w-24 mx-auto" tone="gold" />
           </SceneLine>
 
-          <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#FAF6EE]">
-            <SceneLine show={showText} delay={0.8}>
-              <p className="font-semibold">
-                <span className="text-[#F3DF9B]">રિંગ સેરેમની</span> — સાંજે ૬.૩૦ કલાકે
-              </p>
+            <div className="space-y-1 font-guj-serif text-[12px] sm:text-[13px] text-[#FAF6EE]">
+              <SceneLine show={showText} delay={0.8}>
+                  <p className="font-bold">
+                    <span className="text-[#F3DF9B]">રિંગ સેરેમની</span> — સાંજે ૬.૩૦ કલાકે
+                  </p>
+              </SceneLine>
+              <SceneLine show={showText} delay={1.15}>
+                  <p className="font-bold">
+                    <span className="text-[#F3DF9B]">સંગીત સંધ્યા</span> — સાંજે ૭.૦૦ કલાકે
+                  </p>
+              </SceneLine>
+              <SceneLine show={showText} delay={1.5}>
+                  <p className="font-bold">
+                    <span className="text-[#F3DF9B]">પ્રીતિ ભોજન</span> — સાંજે ૭.૩૦ કલાકે
+                  </p>
+              </SceneLine>
+            </div>
+
+            <SceneLine show={showText} delay={1.85} className="mt-3">
+                <p className="font-guj-sans text-[10.5px] sm:text-[11px] font-medium leading-snug text-[#E2E8F0] max-w-[300px] mx-auto drop-shadow">
+                  {VENUES.sangeet.guj}
+                </p>
             </SceneLine>
-            <SceneLine show={showText} delay={1.15}>
-              <p className="font-semibold">
-                <span className="text-[#F3DF9B]">સંગીત સંધ્યા</span> — સાંજે ૭.૦૦ કલાકે
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.5}>
-              <p className="font-semibold">
-                <span className="text-[#F3DF9B]">પ્રીતિ ભોજન</span> — સાંજે ૭.૩૦ કલાકે
-              </p>
+            <SceneLine show={showText} delay={2.2}>
+                <div className="mt-3 flex flex-nowrap gap-2 justify-center">
+                  <a
+                    href={VENUES.sangeet.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#C89B25] via-[#F3DF9B] to-[#C89B25] px-3 py-1.5 text-[10.5px] font-ui font-bold text-[#070E20] shadow-md"
+                  >
+                    <MapPin className="w-3 h-3 shrink-0" /> Google Maps
+                  </a>
+                  <a
+                    href={getGoogleCalendarUrl(CALENDAR_EVENTS.sangeet)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#D4AF37]/75 bg-[#070E20]/70 px-3 py-1.5 text-[10.5px] font-ui font-semibold text-[#F3DF9B] backdrop-blur-sm"
+                  >
+                    <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
+                  </a>
+                </div>
             </SceneLine>
           </div>
-
-          <SceneLine show={showText} delay={1.85} className="mt-3">
-            <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#E2E8F0] max-w-[290px] mx-auto drop-shadow">
-              {VENUES.sangeet.guj}
-            </p>
-          </SceneLine>
-          <SceneLine show={showText} delay={2.2}>
-            <div className="mt-3 flex flex-nowrap gap-1.5 justify-center">
-              <a
-                href={VENUES.sangeet.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#C89B25] via-[#F3DF9B] to-[#C89B25] px-2.5 py-1 text-[9.5px] font-ui font-bold text-[#070E20] shadow-md"
-              >
-                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
-              </a>
-              <a
-                href={getGoogleCalendarUrl(CALENDAR_EVENTS.sangeet)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#D4AF37]/75 bg-[#070E20]/70 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#F3DF9B] backdrop-blur-sm"
-              >
-                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
-              </a>
-            </div>
-          </SceneLine>
-        </div>
       </motion.div>
     </div>
   );
@@ -1006,323 +1006,318 @@ export function SceneManglik() {
         />
 
         {/* Typography centered cleanly inside the open arch — revealed strictly one line at a time */}
-        <div className="relative z-10 px-12 pt-[36%] pb-8 text-center">
-          <SceneLine show={showText} delay={0.1}>
-            <h2 className="font-guj-serif text-[15px] sm:text-[17px] font-bold text-[#1E3A2F]">
-              ॥ માંગલિક પ્રસંગો ॥
-            </h2>
-          </SceneLine>
-          <SceneLine show={showText} delay={0.45}>
-            <p className="mt-0.5 font-guj-serif text-[11px] font-semibold text-[#6D3B32]">
-              સોમવાર, ૨૫.૦૧.૨૦૨૭
-            </p>
-            <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
-          </SceneLine>
+          <div className="relative z-10 px-10 pt-[34%] pb-8 text-center">
+            <SceneLine show={showText} delay={0.1}>
+                <h2 className="font-guj-serif text-[17px] sm:text-[19px] font-bold text-[#1E3A2F]">
+                  ॥ માંગલિક પ્રસંગો ॥
+                </h2>
+            </SceneLine>
+            <SceneLine show={showText} delay={0.45}>
+                <p className="mt-0.5 font-guj-serif text-[12.5px] sm:text-[13.5px] font-bold text-[#6D3B32]">
+                  સોમવાર, ૨૫.૦૧.૨૦૨૭
+                </p>
+                <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
+            </SceneLine>
 
-          <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#2B3E34]">
-            <SceneLine show={showText} delay={0.8}><p className="font-semibold">ગણેશ સ્થાપના — સવારે ૦૭:૦૦ કલાકે</p></SceneLine>
-            <SceneLine show={showText} delay={1.15}><p className="font-semibold">મંડપ મુહૂર્ત — સવારે ૦૭:૩૦ કલાકે</p></SceneLine>
-          </div>
+              <div className="space-y-1 font-guj-serif text-[12px] sm:text-[13px] text-[#2B3E34]">
+                <SceneLine show={showText} delay={0.8}><p className="font-bold">ગણેશ સ્થાપના — સવારે ૦૭:૦૦ કલાકે</p></SceneLine>
+                <SceneLine show={showText} delay={1.15}><p className="font-bold">મંડપ મુહૂર્ત — સવારે ૦૭:૩૦ કલાકે</p></SceneLine>
+              </div>
 
-          <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
+              <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
 
-          <SceneLine show={showText} delay={1.85}>
-            <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#2B3E34] max-w-[225px] mx-auto">
-              {VENUES.manglik.guj}
-            </p>
-          </SceneLine>
-          <SceneLine show={showText} delay={2.2}>
-            <div className="mt-2 flex flex-nowrap gap-1.5 justify-center">
-              <a
-                href={VENUES.manglik.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#1E3A2F] px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#152B22]"
-              >
-                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
-              </a>
-              <a
-                href={getGoogleCalendarUrl(CALENDAR_EVENTS.manglik)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FAF4EC]/95 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#1E3A2F]"
-              >
-                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
-              </a>
+              <SceneLine show={showText} delay={1.85}>
+                  <p className="font-guj-sans text-[10.5px] sm:text-[11px] font-medium leading-snug text-[#2B3E34] max-w-[245px] mx-auto">
+                    {VENUES.manglik.guj}
+                  </p>
+              </SceneLine>
+              <SceneLine show={showText} delay={2.2}>
+                  <div className="mt-2.5 flex flex-nowrap gap-2 justify-center">
+                    <a
+                      href={VENUES.manglik.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#1E3A2F] px-3 py-1.5 text-[10.5px] font-ui font-bold text-[#FAF4EC] shadow-md hover:bg-[#152B22]"
+                    >
+                      <MapPin className="w-3 h-3 shrink-0" /> Google Maps
+                    </a>
+                    <a
+                      href={getGoogleCalendarUrl(CALENDAR_EVENTS.manglik)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FAF4EC]/95 px-3 py-1.5 text-[10.5px] font-ui font-semibold text-[#1E3A2F]"
+                    >
+                      <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
+                    </a>
+                  </div>
+              </SceneLine>
             </div>
-          </SceneLine>
+          </motion.div>
         </div>
-      </motion.div>
-    </div>
-  );
+        );
 }
 
-/* -------------------------------------------------------------------------- */
-/* SCENE 5: HALDI — SHADES OF BLUE (Blue & Marigold Yellow Full-Bleed)        */
-/* -------------------------------------------------------------------------- */
-export function SceneHaldi() {
+        /* -------------------------------------------------------------------------- */
+        /* SCENE 5: HALDI — SHADES OF BLUE (Blue & Marigold Yellow Full-Bleed)        */
+        /* -------------------------------------------------------------------------- */
+        export function SceneHaldi() {
   const [showText, setShowText] = useState(false);
 
-  return (
-    <div className="relative flex w-full items-center justify-center p-0">
-      <motion.div
-        onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.35 }}
-        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
-        style={{
-          maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
-        }}
-      >
-        {/* Full-bleed Haldi backdrop — slightly scaled to crop any outer edge border */}
-        <img
-          src="/assets/haldi-full-bg.jpg"
-          alt="Shades of Blue Haldi with hanging dholaks, brass urli and couple"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-top scale-[1.03]"
-        />
-
-        {/* Noticeably swaying hanging marigold garlands & brass bells in the breeze */}
-        {[
-          { left: '12%', h: 72, dur: 3.4, delay: 0.0 },
-          { left: '32%', h: 58, dur: 3.9, delay: 0.5 },
-          { left: '68%', h: 58, dur: 3.7, delay: 0.9 },
-          { left: '88%', h: 72, dur: 3.5, delay: 0.3 },
-        ].map((g, idx) => (
-          <motion.svg
-            key={idx}
-            viewBox="0 0 28 76"
-            aria-hidden="true"
-            style={{ left: g.left, height: g.h, transformOrigin: 'top center' }}
-            animate={{ rotate: [-6.5, 6.5, -6.5] }}
-            transition={{ duration: g.dur, delay: g.delay, repeat: Infinity, ease: 'easeInOut' }}
-            className="pointer-events-none absolute top-0 w-7 -translate-x-1/2 drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
+        return (
+        <div className="relative flex w-full items-center justify-center p-0">
+          <motion.div
+            onViewportEnter={() => setShowText(true)}
+            viewport={{ once: true, amount: 0.35 }}
+            className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#0F2340] text-[#F8FAFC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] flex flex-col justify-start overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
+            }}
           >
-            <line x1="14" y1="0" x2="14" y2="54" stroke="#FDE68A" strokeWidth="1.3" opacity="0.8" />
-            <circle cx="14" cy="14" r="5.5" fill="#F59E0B" />
-            <circle cx="14" cy="14" r="3" fill="#FCD34D" />
-            <circle cx="14" cy="28" r="5" fill="#FBBF24" />
-            <circle cx="14" cy="28" r="2.6" fill="#FEF08A" />
-            <circle cx="14" cy="41" r="4.5" fill="#F59E0B" />
-            <path d="M14 48 C9 48, 7 55, 6 62 H22 C21 55, 19 48, 14 48 Z" fill="#D97706" stroke="#FEF08A" strokeWidth="1" />
-            <circle cx="14" cy="65" r="2.5" fill="#FEF08A" />
-          </motion.svg>
-        ))}
+            {/* Full-bleed Haldi backdrop — slightly scaled to crop any outer edge border */}
+            <img
+              src="/assets/haldi-full-bg.jpg"
+              alt="Shades of Blue Haldi with hanging dholaks, brass urli and couple"
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover object-top scale-[1.03]"
+            />
 
-        {/* Typography centered cleanly below the hanging dholaks — revealed strictly one line at a time */}
-        <div className="relative z-10 px-6 pt-[29%] pb-4 text-center">
-          <SceneLine show={showText} delay={0.1}>
-            <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#FEF08A] drop-shadow">
-              ॥ મામેરું / હલ્દી ॥
-            </h2>
-            <p className="mt-0.5 font-guj-serif text-[11px] font-semibold text-[#F8FAFC]">
-              સોમવાર, ૨૫.૦૧.૨૦૨૭
-            </p>
-
-          </SceneLine>
-          <SceneLine show={showText} delay={0.45}>
-            <p className="mt-0.5 font-guj-sans text-[10px] sm:text-[11px] text-[#BFDBFE] font-medium">
-              Theme: Shades of Blue
-            </p>
-            <GoldDivider className="my-1.5 w-24 mx-auto" tone="blue" />
-          </SceneLine>
-
-          <div className="space-y-1 font-guj-serif text-[10.5px] sm:text-[11.5px] text-[#F8FAFC]">
-            <SceneLine show={showText} delay={0.8}>
-              <p className="flex items-baseline justify-center gap-1.5 font-semibold">
-                <span className="w-[82px] whitespace-nowrap text-right text-[#FEF08A]">મામેરું</span>
-                <span>—</span>
-                <span className="w-[116px] whitespace-nowrap text-left">સવારે ૧૦:૦૦ કલાકે</span>
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.1}>
-              <p className="flex items-baseline justify-center gap-1.5 font-semibold">
-                <span className="w-[82px] whitespace-nowrap text-right text-[#FEF08A]">હલ્દી</span>
-                <span>—</span>
-                <span className="w-[116px] whitespace-nowrap text-left">બપોરે ૧૧:૦૦ કલાકે</span>
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.4}>
-              <p className="flex items-baseline justify-center gap-1.5 font-semibold">
-                <span className="w-[82px] whitespace-nowrap text-right text-[#FEF08A]">ભોજન સમારંભ</span>
-                <span>—</span>
-                <span className="w-[116px] whitespace-nowrap text-left">બપોરે ૧૨:૦૦ કલાકે</span>
-              </p>
-            </SceneLine>
-          </div>
-
-          <SceneLine show={showText} delay={1.7} className="mt-1.5">
-            <p className="font-guj-sans text-[9.5px] sm:text-[10px] leading-snug text-[#E2E8F0] max-w-[270px] mx-auto drop-shadow">
-              {VENUES.haldi.guj}
-            </p>
-          </SceneLine>
-          <SceneLine show={showText} delay={2.0}>
-            <div className="mt-2 flex flex-nowrap gap-1.5 justify-center">
-              <a
-                href={VENUES.haldi.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FDE047] to-[#F59E0B] px-2.5 py-1 text-[9.5px] font-ui font-bold text-[#0F2340] shadow-md"
+            {/* Noticeably swaying hanging marigold garlands & brass bells in the breeze */}
+            {[
+              { left: '12%', h: 72, dur: 3.4, delay: 0.0 },
+              { left: '32%', h: 58, dur: 3.9, delay: 0.5 },
+              { left: '68%', h: 58, dur: 3.7, delay: 0.9 },
+              { left: '88%', h: 72, dur: 3.5, delay: 0.3 },
+            ].map((g, idx) => (
+              <motion.svg
+                key={idx}
+                viewBox="0 0 28 76"
+                aria-hidden="true"
+                style={{ left: g.left, height: g.h, transformOrigin: 'top center' }}
+                animate={{ rotate: [-6.5, 6.5, -6.5] }}
+                transition={{ duration: g.dur, delay: g.delay, repeat: Infinity, ease: 'easeInOut' }}
+                className="pointer-events-none absolute top-0 w-7 -translate-x-1/2 drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)]"
               >
-                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
-              </a>
-              <a
-                href={getGoogleCalendarUrl(CALENDAR_EVENTS.haldi)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#60A5FA]/65 bg-[#13294B]/80 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#DBEAFE] backdrop-blur-sm"
-              >
-                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
-              </a>
-            </div>
-          </SceneLine>
-        </div>
-      </motion.div>
-    </div>
-  );
+                <line x1="14" y1="0" x2="14" y2="54" stroke="#FDE68A" strokeWidth="1.3" opacity="0.8" />
+                <circle cx="14" cy="14" r="5.5" fill="#F59E0B" />
+                <circle cx="14" cy="14" r="3" fill="#FCD34D" />
+                <circle cx="14" cy="28" r="5" fill="#FBBF24" />
+                <circle cx="14" cy="28" r="2.6" fill="#FEF08A" />
+                <circle cx="14" cy="41" r="4.5" fill="#F59E0B" />
+                <path d="M14 48 C9 48, 7 55, 6 62 H22 C21 55, 19 48, 14 48 Z" fill="#D97706" stroke="#FEF08A" strokeWidth="1" />
+                <circle cx="14" cy="65" r="2.5" fill="#FEF08A" />
+              </motion.svg>
+            ))}
+
+            {/* Typography centered cleanly below the hanging dholaks — revealed strictly one line at a time */}
+              <div className="relative z-10 px-5 pt-[28%] pb-4 text-center">
+                <SceneLine show={showText} delay={0.1}>
+                    <h2 className="font-guj-serif text-[17px] sm:text-[19px] font-bold text-[#FEF08A] drop-shadow">
+                      ॥ મામેરું / હલ્દી ॥
+                    </h2>
+                      <p className="mt-0.5 font-guj-serif text-[12.5px] sm:text-[13.5px] font-bold text-[#F8FAFC]">
+                        સોમવાર, ૨૫.૦૧.૨૦૨૭
+                      </p>
+                    </SceneLine>
+                    <SceneLine show={showText} delay={0.45}>
+                        <p className="mt-0.5 font-guj-sans text-[11px] sm:text-[12px] text-[#BFDBFE] font-semibold">
+                          Theme: Shades of Blue
+                        </p>
+                        <GoldDivider className="my-1.5 w-24 mx-auto" tone="blue" />
+                    </SceneLine>
+
+                      <div className="space-y-1 font-guj-serif text-[12px] sm:text-[13px] text-[#F8FAFC]">
+                        <SceneLine show={showText} delay={0.8}>
+                            <p className="flex items-baseline justify-center gap-1.5 font-bold">
+                              <span className="w-[94px] whitespace-nowrap text-right text-[#FEF08A]">મામેરું</span>
+                              <span>—</span>
+                              <span className="w-[130px] whitespace-nowrap text-left">સવારે ૧૦:૦૦ કલાકે</span>
+                            </p>
+                        </SceneLine>
+                        <SceneLine show={showText} delay={1.1}>
+                            <p className="flex items-baseline justify-center gap-1.5 font-bold">
+                              <span className="w-[94px] whitespace-nowrap text-right text-[#FEF08A]">હલ્દી</span>
+                              <span>—</span>
+                              <span className="w-[130px] whitespace-nowrap text-left">બપોરે ૧૧:૦૦ કલાકે</span>
+                            </p>
+                        </SceneLine>
+                        <SceneLine show={showText} delay={1.4}>
+                            <p className="flex items-baseline justify-center gap-1.5 font-bold">
+                              <span className="w-[94px] whitespace-nowrap text-right text-[#FEF08A]">ભોજન સમારંભ</span>
+                              <span>—</span>
+                              <span className="w-[130px] whitespace-nowrap text-left">બપોરે ૧૨:૦૦ કલાકે</span>
+                            </p>
+                        </SceneLine>
+                      </div>
+
+                          <SceneLine show={showText} delay={1.7} className="mt-2">
+                            <p className="font-guj-sans text-[10.5px] sm:text-[11px] font-medium leading-snug text-[#E2E8F0] max-w-[290px] mx-auto drop-shadow">
+                              {VENUES.haldi.guj}
+                            </p>
+                          </SceneLine>
+                          <SceneLine show={showText} delay={2.0}>
+                              <div className="mt-2.5 flex flex-nowrap gap-2 justify-center">
+                                <a
+                                  href={VENUES.haldi.mapsUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FDE047] to-[#F59E0B] px-3 py-1.5 text-[10.5px] font-ui font-bold text-[#0F2340] shadow-md"
+                                >
+                                  <MapPin className="w-3 h-3 shrink-0" /> Google Maps
+                                </a>
+                                <a
+                                  href={getGoogleCalendarUrl(CALENDAR_EVENTS.haldi)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#60A5FA]/65 bg-[#13294B]/80 px-3 py-1.5 text-[10.5px] font-ui font-semibold text-[#DBEAFE] backdrop-blur-sm"
+                                >
+                                  <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
+                                </a>
+                              </div>
+                          </SceneLine>
+                        </div>
+                      </motion.div>
+                    </div>
+                    );
 }
 
-/* -------------------------------------------------------------------------- */
-/* SCENE 6: SHUBH LAGNOTSHAV — THE WEDDING (Full-Bleed Mandap & Varmala)      */
-/* -------------------------------------------------------------------------- */
-export function SceneWedding() {
+                    /* -------------------------------------------------------------------------- */
+                    /* SCENE 6: SHUBH LAGNOTSHAV — THE WEDDING (Full-Bleed Mandap & Varmala)      */
+                    /* -------------------------------------------------------------------------- */
+                    export function SceneWedding() {
   const [showText, setShowText] = useState(false);
 
-  return (
-    <div className="relative flex w-full items-center justify-center p-0">
-      <motion.div
-        onViewportEnter={() => setShowText(true)}
-        viewport={{ once: true, amount: 0.35 }}
-        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
-      >
-        {/* Animated Heritage Ganesha, Sandstone Pillars & Peacock Garden Video */}
-        <video
-          src="/assets/wedding-bg.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="pointer-events-none absolute inset-0 w-full h-full max-h-full object-cover object-center transform-gpu"
-        />
-        {/* Soft ivory top/bottom fade without CSS mask on <video> so scrolling never flickers */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#FAF4EC] to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FAF4EC] to-transparent"
-        />
+                    return (
+                    <div className="relative flex w-full items-center justify-center p-0">
+                      <motion.div
+                        onViewportEnter={() => setShowText(true)}
+                        viewport={{ once: true, amount: 0.35 }}
+                        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
+                      >
+                        {/* Soft Vintage Pastel Rose & Peacock Pavilion Backdrop */}
+                        <img
+                          src="/assets/wedding-peacock-bg.jpg"
+                          alt="Vintage pastel rose garden with carved pavilion and peacock"
+                          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#FAF4EC] to-transparent"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FAF4EC] to-transparent"
+                        />
 
-        {/* Typography nestled cleanly in the open ivory space below the golden Ganesha emblem */}
-        <div className="relative z-10 px-12 pt-[35%] pb-4 text-center">
-          <SceneLine show={showText} delay={0.1}>
-            <h2 className="font-guj-serif text-[14.5px] sm:text-[16.5px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
-              ॥ શુભ લગ્નોત્સવ ॥
-            </h2>
-          </SceneLine>
-          <SceneLine show={showText} delay={0.45}>
-            <p className="font-guj-serif text-[10.5px] font-semibold text-[#6D3B32]">
-              મંગળવાર, ૨૬.૦૧.૨૦૨૭
-            </p>
-            <GoldDivider className="my-1 w-20 mx-auto" tone="maroon" />
-          </SceneLine>
+                          {/* Typography centered cleanly in the open pastel rose sky above the peacock pavilion */}
+                          <div className="relative z-10 px-6 pt-[27%] pb-4 text-center">
+                            <SceneLine show={showText} delay={0.1}>
+                                <h2 className="font-guj-serif text-[17px] sm:text-[19px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
+                                  ॥ શુભ લગ્નોત્સવ ॥
+                                </h2>
+                            </SceneLine>
+                            <SceneLine show={showText} delay={0.45}>
+                                <p className="font-guj-serif text-[12.5px] sm:text-[13.5px] font-bold text-[#6D3B32]">
+                                  મંગળવાર, ૨૬.૦૧.૨૦૨૭
+                                </p>
+                                <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
+                            </SceneLine>
 
-          <div className="space-y-0.5 font-guj-serif text-[9.5px] sm:text-[10.5px] text-[#5A3530]">
-            <SceneLine show={showText} delay={0.8}>
-              <p>
-                <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે{' '}
-                <span className="block font-guj-sans text-[8.5px] text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.05}>
-              <p>
-                <span className="font-bold text-[#8E2440]">વરમાળા</span> — સવારે ૧૧:૦૦ કલાકે
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.3}>
-              <p>
-                <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — બપોરે ૧૧:૩૦ કલાકે
-              </p>
-            </SceneLine>
-            <SceneLine show={showText} delay={1.55}>
-              <p>
-                <span className="font-bold text-[#8E2440]">હસ્ત મેળાપ</span> — બપોરે ૧૨:૩૯ કલાકે
-              </p>
-            </SceneLine>
-          </div>
+                              <div className="space-y-1 font-guj-serif text-[11.5px] sm:text-[12.5px] font-bold text-[#5A3530]">
+                                <SceneLine show={showText} delay={0.8}>
+                                  <p>
+                                    <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે{' '}
+                                    <span className="block font-guj-sans text-[10px] sm:text-[10.5px] font-semibold text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
+                                  </p>
+                                </SceneLine>
+                                <SceneLine show={showText} delay={1.05}>
+                                  <p>
+                                    <span className="font-bold text-[#8E2440]">વરમાળા</span> — સવારે ૧૧:૦૦ કલાકે
+                                  </p>
+                                </SceneLine>
+                                <SceneLine show={showText} delay={1.3}>
+                                  <p>
+                                    <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — બપોરે ૧૧:૩૦ કલાકે
+                                  </p>
+                                </SceneLine>
+                                <SceneLine show={showText} delay={1.55}>
+                                  <p>
+                                    <span className="font-bold text-[#8E2440]">હસ્ત મેળાપ</span> — બપોરે ૧૨:૩૯ કલાકે
+                                  </p>
+                                </SceneLine>
+                              </div>
 
-          <SceneLine show={showText} delay={1.85} className="mt-1">
-            <p className="font-guj-sans text-[8.8px] sm:text-[9.5px] leading-snug text-[#5A3530] max-w-[215px] mx-auto">
-              {VENUES.wedding.guj}
-            </p>
-          </SceneLine>
-          <SceneLine show={showText} delay={2.2}>
-            <div className="mt-1.5 flex flex-nowrap gap-1.5 justify-center">
-              <a
-                href={VENUES.wedding.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
-              >
-                <MapPin className="w-2.5 h-2.5 shrink-0" /> Google Maps
-              </a>
-              <a
-                href={getGoogleCalendarUrl(CALENDAR_EVENTS.wedding)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FFFDF9]/90 px-2.5 py-1 text-[9.5px] font-ui font-semibold text-[#6D3B32]"
-              >
-                <CalendarPlus className="w-2.5 h-2.5 shrink-0" /> Calendar
-              </a>
-            </div>
-          </SceneLine>
-        </div>
-      </motion.div>
-    </div>
-  );
+                                  <SceneLine show={showText} delay={1.85} className="mt-1.5">
+                                    <p className="font-guj-sans text-[10px] sm:text-[11px] font-semibold leading-snug text-[#5A3530] max-w-[265px] mx-auto">
+                                      {VENUES.wedding.guj}
+                                    </p>
+                                  </SceneLine>
+                                  <SceneLine show={showText} delay={2.2}>
+                                      <div className="mt-2.5 flex flex-nowrap gap-2 justify-center">
+                                        <a
+                                          href={VENUES.wedding.mapsUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-3 py-1.5 text-[10.5px] font-ui font-bold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
+                                        >
+                                          <MapPin className="w-3 h-3 shrink-0" /> Google Maps
+                                        </a>
+                                        <a
+                                          href={getGoogleCalendarUrl(CALENDAR_EVENTS.wedding)}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FFFDF9]/90 px-3 py-1.5 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
+                                        >
+                                          <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
+                                        </a>
+                                      </div>
+                                  </SceneLine>
+                                </div>
+                              </motion.div>
+                            </div>
+                            );
 }
 
-/* -------------------------------------------------------------------------- */
-/* SCENE 7: COUNTDOWN, RSVP, SHARE & FINAL BLESSINGS                          */
-/* -------------------------------------------------------------------------- */
-const TARGET_DATE = new Date('2027-01-24T18:30:00+05:30').getTime();
+                            /* -------------------------------------------------------------------------- */
+                            /* SCENE 7: COUNTDOWN, RSVP, SHARE & FINAL BLESSINGS                          */
+                            /* -------------------------------------------------------------------------- */
+                            const TARGET_DATE = new Date('2027-01-24T18:30:00+05:30').getTime();
 
-function computeTimeLeft() {
+                            function computeTimeLeft() {
   const diff = Math.max(0, TARGET_DATE - Date.now());
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
+                            return {
+                              days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+                            hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+                            minutes: Math.floor((diff / (1000 * 60)) % 60),
+                            seconds: Math.floor((diff / 1000) % 60),
   };
 }
 
-const EVENT_OPTIONS = [
-  { id: 'sangeet', label: 'Sangeet & Ring', guj: 'સંગીત સંધ્યા' },
-  { id: 'haldi', label: 'Haldi', guj: 'હલ્દી' },
-  { id: 'wedding', label: 'Wedding', guj: 'શુભ લગ્નોત્સવ' },
-] as const;
+                            const EVENT_OPTIONS = [
+                            {id: 'sangeet', label: 'Sangeet & Ring', guj: 'સંગીત સંધ્યા' },
+                            {id: 'haldi', label: 'Haldi', guj: 'હલ્દી' },
+                            {id: 'wedding', label: 'Wedding', guj: 'શુભ લગ્નોત્સવ' },
+                            ] as const;
 
-export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
+                            export function SceneRsvp({onReplay}: {onReplay: () => void }) {
   const [timeLeft, setTimeLeft] = useState(computeTimeLeft);
-  const [name, setName] = useState('');
-  const [guests, setGuests] = useState(2);
-  const [selectedEvents, setSelectedEvents] = useState<string[]>(['sangeet', 'haldi', 'wedding']);
-  const [error, setError] = useState('');
-  const [submittedRsvp, setSubmittedRsvp] = useState<{
+                            const [name, setName] = useState('');
+                            const [guests, setGuests] = useState(2);
+                            const [selectedEvents, setSelectedEvents] = useState<string[]>(['sangeet', 'haldi', 'wedding']);
+                            const [error, setError] = useState('');
+                            const [submittedRsvp, setSubmittedRsvp] = useState<{
     name: string;
-    guests: number;
-    events: string[];
+                            guests: number;
+                            events: string[];
   } | null>(() => {
     try {
       const saved = localStorage.getItem('dv_rsvp_2027');
-      return saved ? JSON.parse(saved) : null;
+                            return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
     }
   });
-  const [toast, setToast] = useState<string | null>(null);
-  const [showRsvp, setShowRsvp] = useState(false);
+                            const [toast, setToast] = useState<string | null>(null);
+                            const [showRsvp, setShowRsvp] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => setTimeLeft(computeTimeLeft()), 1000);
@@ -1330,258 +1325,258 @@ export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
   }, []);
 
   const showToast = (msg: string) => {
-    setToast(msg);
+                              setToast(msg);
     window.setTimeout(() => setToast(null), 2800);
   };
 
   const toggleEvent = (id: string) => {
-    setError('');
+                              setError('');
     setSelectedEvents((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+                            );
   };
 
   const buildWhatsAppUrl = (guestName: string, guestCount: number, events: string[]) => {
     const eventLabels = EVENT_OPTIONS.filter((ev) => events.includes(ev.id))
       .map((ev) => `• ${ev.guj} (${ev.label})`)
-      .join('\n');
-    const text = `॥ શ્રી ગણેશાય નમઃ ॥\nRSVP — Divyesh & Vriti Wedding\n\nName: ${guestName}\nGuests: ${guestCount}\nAttending:\n${eventLabels}`;
-    return `https://api.whatsapp.com/send?phone=918320911267&text=${encodeURIComponent(text)}`;
+                            .join('\n');
+                            const text = `॥ શ્રી ગણેશાય નમઃ ॥\nRSVP — Divyesh & Vriti Wedding\n\nName: ${guestName}\nGuests: ${guestCount}\nAttending:\n${eventLabels}`;
+                            return `https://api.whatsapp.com/send?phone=918320911267&text=${encodeURIComponent(text)}`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = name.trim();
-    if (!trimmed) {
-      setError('Please enter your name / આપનું નામ લખો');
-      return;
+                              e.preventDefault();
+                            const trimmed = name.trim();
+                            if (!trimmed) {
+                              setError('Please enter your name / આપનું નામ લખો');
+                            return;
     }
-    if (selectedEvents.length === 0) {
-      setError('Please select at least one event');
-      return;
+                            if (selectedEvents.length === 0) {
+                              setError('Please select at least one event');
+                            return;
     }
-    setError('');
-    const record = { name: trimmed, guests, events: selectedEvents };
-    setSubmittedRsvp(record);
-    try {
-      localStorage.setItem('dv_rsvp_2027', JSON.stringify(record));
+                            setError('');
+                            const record = {name: trimmed, guests, events: selectedEvents };
+                            setSubmittedRsvp(record);
+                            try {
+                              localStorage.setItem('dv_rsvp_2027', JSON.stringify(record));
     } catch {
-      // ignore storage errors
-    }
-    showToast('RSVP confirmed! Opening WhatsApp ✨');
-    const waUrl = buildWhatsAppUrl(trimmed, guests, selectedEvents);
-    // Navigate directly so mobile Safari / WhatsApp in-app browser never blocks popup
-    window.location.assign(waUrl);
+                              // ignore storage errors
+                            }
+                            showToast('RSVP confirmed! Opening WhatsApp ✨');
+                            const waUrl = buildWhatsAppUrl(trimmed, guests, selectedEvents);
+                            // Navigate directly so mobile Safari / WhatsApp in-app browser never blocks popup
+                            window.location.assign(waUrl);
   };
 
   const handleShare = async () => {
     const shareData = {
-      title: 'Divyesh & Vriti — Wedding E-Kankotri',
-      text: '॥ શુભ લગ્નોત્સવ ॥ You are warmly invited to the wedding of ચિ. દિવ્યેશ weds ચિ. વિર્તિ (Jan 24–26, 2027).',
-      url: window.location.href,
+                              title: 'Divyesh & Vriti — Wedding E-Kankotri',
+                            text: '॥ શુભ લગ્નોત્સવ ॥ You are warmly invited to the wedding of ચિ. દિવ્યેશ weds ચિ. વિર્તિ (Jan 24–26, 2027).',
+                            url: window.location.href,
     };
-    try {
+                            try {
       if (navigator.share) {
-        await navigator.share(shareData);
+                              await navigator.share(shareData);
       } else {
-        await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
-        showToast('Invitation link copied 💌');
+                              await navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`);
+                            showToast('Invitation link copied 💌');
       }
     } catch {
-      showToast('Copy URL from browser to share!');
+                              showToast('Copy URL from browser to share!');
     }
   };
 
-  return (
-    <div className="relative flex w-full items-center justify-center p-0">
-      <motion.div
-        onViewportEnter={() => setShowRsvp(true)}
-        viewport={{ once: true, amount: 0.18 }}
-        className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-6 pt-[13%] pb-[28%] sm:px-7 text-center flex flex-col justify-start overflow-hidden"
-      >
-        {/* Animated Floral Garden & Pastel Sky Video Background */}
-        <video
-          src="/assets/rsvp-bg.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
-        />
+                            return (
+                            <div className="relative flex w-full items-center justify-center p-0">
+                              <motion.div
+                                onViewportEnter={() => setShowRsvp(true)}
+                                viewport={{ once: true, amount: 0.18 }}
+                                className="relative w-full min-h-[100dvh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] px-6 pt-[13%] pb-[28%] sm:px-7 text-center flex flex-col justify-start overflow-hidden"
+                              >
+                                {/* Animated Floral Garden & Pastel Sky Video Background */}
+                                <video
+                                  src="/assets/rsvp-bg.mp4"
+                                  autoPlay
+                                  loop
+                                  muted
+                                  playsInline
+                                  className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+                                />
 
-        <div className="relative z-10">
-          {/* Step 1: Live Countdown */}
-          <SceneLine show={showRsvp} delay={0.1}>
-            <div className="grid grid-cols-4 gap-1.5 mb-3">
-              {[
-                { l: 'Days', v: timeLeft.days },
-                { l: 'Hours', v: timeLeft.hours },
-                { l: 'Mins', v: timeLeft.minutes },
-                { l: 'Secs', v: timeLeft.seconds },
-              ].map((u) => (
-                <div
-                  key={u.l}
-                  className="rounded-xl border border-[#D4AF37]/55 bg-[#FFFDF9]/90 backdrop-blur-sm py-1.5 text-center shadow-sm"
-                >
-                  <span className="block font-royal text-base sm:text-lg font-bold text-[#8E2440] tabular-nums">
-                    {String(u.v).padStart(2, '0')}
-                  </span>
-                  <span className="block font-ui text-[8.5px] uppercase tracking-wider text-[#6D3B32]">
-                    {u.l}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </SceneLine>
+                                <div className="relative z-10">
+                                  {/* Step 1: Live Countdown */}
+                                  <SceneLine show={showRsvp} delay={0.1}>
+                                    <div className="grid grid-cols-4 gap-1.5 mb-3">
+                                      {[
+                                        { l: 'Days', v: timeLeft.days },
+                                        { l: 'Hours', v: timeLeft.hours },
+                                        { l: 'Mins', v: timeLeft.minutes },
+                                        { l: 'Secs', v: timeLeft.seconds },
+                                      ].map((u) => (
+                                        <div
+                                          key={u.l}
+                                          className="rounded-xl border border-[#D4AF37]/55 bg-[#FFFDF9]/90 backdrop-blur-sm py-1.5 text-center shadow-sm"
+                                        >
+                                          <span className="block font-royal text-base sm:text-lg font-bold text-[#8E2440] tabular-nums">
+                                            {String(u.v).padStart(2, '0')}
+                                          </span>
+                                          <span className="block font-ui text-[8.5px] uppercase tracking-wider text-[#6D3B32]">
+                                            {u.l}
+                                          </span>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </SceneLine>
 
-          {/* Step 2: RSVP Title */}
-          <SceneLine show={showRsvp} delay={0.4}>
-            <h3 className="font-guj-serif text-lg font-bold text-[#8E2440] mb-2">
-              RSVP • સ્નેહભર્યું નિમંત્રણ
-            </h3>
-          </SceneLine>
+                                  {/* Step 2: RSVP Title */}
+                                  <SceneLine show={showRsvp} delay={0.4}>
+                                    <h3 className="font-guj-serif text-lg font-bold text-[#8E2440] mb-2">
+                                      RSVP • સ્નેહભર્યું નિમંત્રણ
+                                    </h3>
+                                  </SceneLine>
 
-          {/* Step 3: RSVP Form or Confirmed Card */}
-          <SceneLine show={showRsvp} delay={0.7}>
-            {submittedRsvp ? (
-              <div className="rounded-2xl border border-[#D4AF37]/60 bg-[#FFFDF9]/92 backdrop-blur-sm p-3.5 text-center shadow-sm space-y-2">
-                <p className="font-guj-serif text-sm font-bold text-[#15803D]">
-                  ✓ આભાર, {submittedRsvp.name}!
-                </p>
-                <p className="font-ui text-[11px] text-[#5A3530]">
-                  RSVP saved for <strong>{submittedRsvp.guests}</strong> guest{submittedRsvp.guests > 1 ? 's' : ''} (
-                  {submittedRsvp.events.length} event{submittedRsvp.events.length > 1 ? 's' : ''})
-                </p>
-                <div className="flex gap-2 justify-center pt-1">
-                  <a
-                    href={buildWhatsAppUrl(submittedRsvp.name, submittedRsvp.guests, submittedRsvp.events)}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#15803D] px-4 py-2 text-[11px] font-ui font-bold text-white shadow-sm hover:bg-[#166534]"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" /> Send on WhatsApp
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedRsvp(null)}
-                    className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#C9A26A] bg-white px-3 py-2 text-[11px] font-ui font-semibold text-[#6D3B32]"
-                  >
-                    Edit
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-2 text-left">
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (error) setError('');
-                  }}
-                  placeholder="Your Name / આપનું નામ"
-                  className="w-full rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-2 text-xs sm:text-sm text-[#4A2C2A] placeholder:text-[#9C7B7E] focus:outline-none focus:border-[#8E2440]"
-                />
+                                  {/* Step 3: RSVP Form or Confirmed Card */}
+                                  <SceneLine show={showRsvp} delay={0.7}>
+                                    {submittedRsvp ? (
+                                      <div className="rounded-2xl border border-[#D4AF37]/60 bg-[#FFFDF9]/92 backdrop-blur-sm p-3.5 text-center shadow-sm space-y-2">
+                                        <p className="font-guj-serif text-sm font-bold text-[#15803D]">
+                                          ✓ આભાર, {submittedRsvp.name}!
+                                        </p>
+                                        <p className="font-ui text-[11px] text-[#5A3530]">
+                                          RSVP saved for <strong>{submittedRsvp.guests}</strong> guest{submittedRsvp.guests > 1 ? 's' : ''} (
+                                          {submittedRsvp.events.length} event{submittedRsvp.events.length > 1 ? 's' : ''})
+                                        </p>
+                                        <div className="flex gap-2 justify-center pt-1">
+                                          <a
+                                            href={buildWhatsAppUrl(submittedRsvp.name, submittedRsvp.guests, submittedRsvp.events)}
+                                            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#15803D] px-4 py-2 text-[11px] font-ui font-bold text-white shadow-sm hover:bg-[#166534]"
+                                          >
+                                            <MessageCircle className="w-3.5 h-3.5" /> Send on WhatsApp
+                                          </a>
+                                          <button
+                                            type="button"
+                                            onClick={() => setSubmittedRsvp(null)}
+                                            className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#C9A26A] bg-white px-3 py-2 text-[11px] font-ui font-semibold text-[#6D3B32]"
+                                          >
+                                            Edit
+                                          </button>
+                                        </div>
+                                      </div>
+                                    ) : (
+                                      <form onSubmit={handleSubmit} className="space-y-2 text-left">
+                                        <input
+                                          type="text"
+                                          value={name}
+                                          onChange={(e) => {
+                                            setName(e.target.value);
+                                            if (error) setError('');
+                                          }}
+                                          placeholder="Your Name / આપનું નામ"
+                                          className="w-full rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-2 text-xs sm:text-sm text-[#4A2C2A] placeholder:text-[#9C7B7E] focus:outline-none focus:border-[#8E2440]"
+                                        />
 
-                <div className="flex items-center justify-between rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-1.5">
-                  <span className="flex items-center gap-1.5 text-xs font-medium text-[#6D3B32]">
-                    <Users className="w-3.5 h-3.5 text-[#B68438]" /> Guests: {guests}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                      className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg border border-[#C9A26A] text-[#6D3B32]"
-                    >
-                      <Minus className="w-3 h-3" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setGuests((g) => Math.min(20, g + 1))}
-                      className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg bg-[#8E2440] text-white"
-                    >
-                      <Plus className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
+                                        <div className="flex items-center justify-between rounded-xl border border-[#C9A26A] bg-[#FFFDF9]/92 backdrop-blur-sm px-3 py-1.5">
+                                          <span className="flex items-center gap-1.5 text-xs font-medium text-[#6D3B32]">
+                                            <Users className="w-3.5 h-3.5 text-[#B68438]" /> Guests: {guests}
+                                          </span>
+                                          <div className="flex items-center gap-1.5">
+                                            <button
+                                              type="button"
+                                              onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                                              className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg border border-[#C9A26A] text-[#6D3B32]"
+                                            >
+                                              <Minus className="w-3 h-3" />
+                                            </button>
+                                            <button
+                                              type="button"
+                                              onClick={() => setGuests((g) => Math.min(20, g + 1))}
+                                              className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-lg bg-[#8E2440] text-white"
+                                            >
+                                              <Plus className="w-3 h-3" />
+                                            </button>
+                                          </div>
+                                        </div>
 
-                <div className="grid grid-cols-3 gap-1.5">
-                  {EVENT_OPTIONS.map((ev) => {
-                    const checked = selectedEvents.includes(ev.id);
-                    return (
-                      <button
-                        key={ev.id}
-                        type="button"
-                        onClick={() => toggleEvent(ev.id)}
-                        className={`flex cursor-pointer items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[10.5px] font-medium transition-colors ${checked
-                          ? 'border-[#8E2440] bg-[#8E2440]/12 text-[#8E2440]'
-                          : 'border-[#C9A26A]/60 bg-[#FFFDF9]/92 text-[#6D3B32]'
-                          }`}
-                      >
-                        {checked && <Check className="w-3 h-3 shrink-0" />}
-                        <span className="truncate">{ev.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                                        <div className="grid grid-cols-3 gap-1.5">
+                                          {EVENT_OPTIONS.map((ev) => {
+                                            const checked = selectedEvents.includes(ev.id);
+                                            return (
+                                              <button
+                                                key={ev.id}
+                                                type="button"
+                                                onClick={() => toggleEvent(ev.id)}
+                                                className={`flex cursor-pointer items-center justify-center gap-1 rounded-xl border px-2 py-1.5 text-[10.5px] font-medium transition-colors ${checked
+                                                  ? 'border-[#8E2440] bg-[#8E2440]/12 text-[#8E2440]'
+                                                  : 'border-[#C9A26A]/60 bg-[#FFFDF9]/92 text-[#6D3B32]'
+                                                  }`}
+                                              >
+                                                {checked && <Check className="w-3 h-3 shrink-0" />}
+                                                <span className="truncate">{ev.label}</span>
+                                              </button>
+                                            );
+                                          })}
+                                        </div>
 
-                {error && <p className="text-[11px] text-red-700 font-medium">{error}</p>}
+                                        {error && <p className="text-[11px] text-red-700 font-medium">{error}</p>}
 
-                <button
-                  type="submit"
-                  className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#15803D] py-2.5 text-xs font-ui font-bold text-white shadow-sm hover:bg-[#166534]"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" /> Confirm &amp; Send via WhatsApp
-                </button>
-              </form>
-            )}
-          </SceneLine>
+                                        <button
+                                          type="submit"
+                                          className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#15803D] py-2.5 text-xs font-ui font-bold text-white shadow-sm hover:bg-[#166534]"
+                                        >
+                                          <MessageCircle className="w-3.5 h-3.5" /> Confirm &amp; Send via WhatsApp
+                                        </button>
+                                      </form>
+                                    )}
+                                  </SceneLine>
 
-          {/* Step 4: Calendar & Share */}
-          <SceneLine show={showRsvp} delay={1.0}>
-            <div className="mt-2.5 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  downloadAllEventsIcs();
-                  showToast('Calendar (.ics) saved 📅');
-                }}
-                className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9]/92 py-2 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
-              >
-                <CalendarPlus className="w-3 h-3" /> Add to Calendar
-              </button>
-              <button
-                type="button"
-                onClick={handleShare}
-                className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9]/92 py-2 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
-              >
-                <Share2 className="w-3 h-3" /> Share
-              </button>
-            </div>
-          </SceneLine>
+                                  {/* Step 4: Calendar & Share */}
+                                  <SceneLine show={showRsvp} delay={1.0}>
+                                    <div className="mt-2.5 grid grid-cols-2 gap-2">
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          downloadAllEventsIcs();
+                                          showToast('Calendar (.ics) saved 📅');
+                                        }}
+                                        className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9]/92 py-2 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
+                                      >
+                                        <CalendarPlus className="w-3 h-3" /> Add to Calendar
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={handleShare}
+                                        className="flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#B68438] bg-[#FFFDF9]/92 py-2 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
+                                      >
+                                        <Share2 className="w-3 h-3" /> Share
+                                      </button>
+                                    </div>
+                                  </SceneLine>
 
-          {/* Step 5: Final Blessing & Replay */}
-          <SceneLine show={showRsvp} delay={1.3}>
-            <GoldDivider className="my-2.5 w-24 mx-auto" tone="maroon" />
+                                  {/* Step 5: Final Blessing & Replay */}
+                                  <SceneLine show={showRsvp} delay={1.3}>
+                                    <GoldDivider className="my-2.5 w-24 mx-auto" tone="maroon" />
 
-            <p className="font-guj-serif text-xs font-semibold text-[#6D3B32] leading-relaxed">
-              તમામ પ્રસંગોએ પધારી નવદંપતીને આશીર્વાદ આપવા સ્નેહભર્યું આમંત્રણ.
-            </p>
+                                    <p className="font-guj-serif text-xs font-semibold text-[#6D3B32] leading-relaxed">
+                                      તમામ પ્રસંગોએ પધારી નવદંપતીને આશીર્વાદ આપવા સ્નેહભર્યું આમંત્રણ.
+                                    </p>
 
-            <button
-              type="button"
-              onClick={onReplay}
-              className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-ui font-semibold text-[#8E2440] underline-offset-4 hover:underline"
-            >
-              <RotateCcw className="w-3 h-3" /> Replay Invitation
-            </button>
-          </SceneLine>
+                                    <button
+                                      type="button"
+                                      onClick={onReplay}
+                                      className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-ui font-semibold text-[#8E2440] underline-offset-4 hover:underline"
+                                    >
+                                      <RotateCcw className="w-3 h-3" /> Replay Invitation
+                                    </button>
+                                  </SceneLine>
 
-          {toast && (
-            <div className="mt-2 rounded-full bg-[#6D3B32] px-4 py-1 text-[11px] text-[#FAF4EC]">
-              {toast}
-            </div>
-          )}
-        </div>
-      </motion.div>
-    </div>
-  );
+                                  {toast && (
+                                    <div className="mt-2 rounded-full bg-[#6D3B32] px-4 py-1 text-[11px] text-[#FAF4EC]">
+                                      {toast}
+                                    </div>
+                                  )}
+                                </div>
+                              </motion.div>
+                            </div>
+                            );
 }
