@@ -146,11 +146,18 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
 /* -------------------------------------------------------------------------- */
 /* ENVELOPE OVERLAY: 1-TO-1 VIDEO 1 OPENING (Slow 4-Flap + Maroon D & V Card) */
 /* -------------------------------------------------------------------------- */
-export function EnvelopeOverlay({ onOpened }: { onOpened: () => void }) {
+export function EnvelopeOverlay({
+  onOpened,
+  onSealTap,
+}: {
+  onOpened: () => void;
+  onSealTap?: () => void;
+}) {
   const [stage, setStage] = useState<'closed' | 'opening' | 'monogram'>('closed');
 
   const handleOpen = () => {
     if (stage !== 'closed') return;
+    onSealTap?.();
     // Phase 1: Seal dissolves & royal silk flaps glide open smoothly (Top/Bottom then Left/Right)
     setStage('opening');
     // Phase 2: D & V gold monogram draws in on the embossed crimson floral card

@@ -10,6 +10,8 @@ import {
   SceneWelcome,
 } from './components/CinematicScenes';
 import { ParticleLayer } from './components/ParticleLayer';
+import { MusicToggle } from './components/MusicToggle';
+import { weddingAudio } from './utils/weddingAudio';
 
 const SECTION_IDS = ['welcome', 'sangeet', 'manglik', 'haldi', 'wedding', 'rsvp'];
 
@@ -31,7 +33,20 @@ function ScrollTransitionSection({
 export default function App() {
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [envelopeKey, setEnvelopeKey] = useState(0);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [activeScene, setActiveScene] = useState('welcome');
+
+  const handleToggleMusic = () => {
+    const playing = weddingAudio.toggle();
+    setIsMusicPlaying(playing);
+  };
+
+  const handleSealTap = () => {
+    if (!weddingAudio.getIsPlaying()) {
+      const playing = weddingAudio.start();
+      setIsMusicPlaying(playing);
+    }
+  };
 
   const handleEnvelopeOpened = () => {
     setEnvelopeOpen(true);
@@ -66,13 +81,16 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip heritage-canvas-bg sm:bg-[radial-gradient(ellipse_at_top,#4A0A18_0%,#24050C_60%,#140206_100%)]">
+      {/* Top-right Music Toggle */}
+      <MusicToggle isPlaying={isMusicPlaying} onToggle={handleToggleMusic} />
+
       {/* Theme-matched falling petals & sparkles */}
       <ParticleLayer sceneId={envelopeOpen ? activeScene : 'welcome'} />
 
       {/* Full-Screen 4-Flap Royal Red Envelope Overlay — parts outward to reveal Welcome directly underneath */}
       <AnimatePresence>
         {!envelopeOpen && (
-          <EnvelopeOverlay key={envelopeKey} onOpened={handleEnvelopeOpened} />
+          <EnvelopeOverlay key={envelopeKey} onSealTap={handleSealTap} onOpened={handleEnvelopeOpened} />
         )}
       </AnimatePresence>
 
