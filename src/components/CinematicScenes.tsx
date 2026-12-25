@@ -1382,7 +1382,14 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
               events: EVENT_OPTIONS.filter((ev) => selectedEvents.includes(ev.id))
                 .map((ev) => ev.label)
                 .join(', '),
-              submittedAt: new Date().toISOString(),
+              submittedAt: new Date().toLocaleString('en-IN', {
+              timeZone: 'Asia/Kolkata',
+              day: 'numeric',
+              month: 'short',
+              hour: 'numeric',
+              minute: '2-digit',
+              hour12: true,
+            }),
             }),
           });
         } catch {
