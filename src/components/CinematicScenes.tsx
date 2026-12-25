@@ -1193,11 +1193,14 @@ export function SceneManglik() {
                         viewport={{ once: true, amount: 0.35 }}
                         className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
                       >
-                        {/* Soft Vintage Pastel Rose & Peacock Pavilion Backdrop */}
-                        <img
-                          src="/assets/wedding-peacock-bg.jpg"
-                          alt="Vintage pastel rose garden with carved pavilion and peacock"
-                          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
+                        {/* Animated Heritage Ganesha, Sandstone Pillars & Peacock Garden Video */}
+                        <video
+                          src="/assets/wedding-bg.mp4"
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="pointer-events-none absolute inset-0 w-full h-full max-h-full object-cover object-center transform-gpu"
                         />
                         <div
                           aria-hidden="true"
@@ -1208,8 +1211,8 @@ export function SceneManglik() {
                           className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FAF4EC] to-transparent"
                         />
 
-                          {/* Typography centered cleanly in the open pastel rose sky above the peacock pavilion */}
-                          <div className="relative z-10 px-6 pt-[23%] pb-4 text-center">
+                          {/* Typography centered cleanly below the golden Ganesha emblem and between sandstone pillars */}
+                          <div className="relative z-10 px-10 pt-[21%] pb-4 text-center">
                             <SceneLine show={showText} delay={0.1}>
                                 <h2 className="font-guj-serif text-[17px] sm:text-[19px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
                                   ॥ શુભ લગ્નોત્સવ ॥
