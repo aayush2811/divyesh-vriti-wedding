@@ -11,9 +11,9 @@ import {
 } from './components/CinematicScenes';
 import { ParticleLayer } from './components/ParticleLayer';
 import { MusicToggle } from './components/MusicToggle';
+import { InviteBuilder } from './components/InviteBuilder';
 import { weddingAudio } from './utils/weddingAudio';
-
-const SECTION_IDS = ['welcome', 'sangeet', 'manglik', 'haldi', 'wedding', 'rsvp'];
+import { getActiveEventsFromUrl, isBuilderMode } from './utils/inviteConfig';
 
 function ScrollTransitionSection({
   id,
@@ -31,6 +31,12 @@ function ScrollTransitionSection({
 }
 
 export default function App() {
+  if (isBuilderMode()) {
+    return <InviteBuilder />;
+  }
+
+  const activeEvents = getActiveEventsFromUrl();
+  const visibleSectionIds = ['welcome', ...activeEvents, 'rsvp'];
   const [envelopeOpen, setEnvelopeOpen] = useState(false);
   const [envelopeKey, setEnvelopeKey] = useState(0);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
@@ -107,7 +113,7 @@ export default function App() {
       { rootMargin: '-35% 0px -45% 0px', threshold: 0 }
     );
 
-    SECTION_IDS.forEach((id) => {
+    visibleSectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -133,27 +139,35 @@ export default function App() {
       {/* Smooth Continuous Vertical Scroll Invitation — locked 9:16 cards on mobile & desktop */}
       <main className="relative w-full mx-auto sm:max-w-[430px] sm:py-8 space-y-0 sm:space-y-6">
         <ScrollTransitionSection id="welcome" isFirst>
-          <SceneWelcome isRevealed={envelopeOpen} />
+          <SceneWelcome isRevealed={envelopeOpen} firstEventId={activeEvents[0] ?? 'rsvp'} />
         </ScrollTransitionSection>
 
-        <ScrollTransitionSection id="sangeet">
-          <SceneSangeet />
-        </ScrollTransitionSection>
+        {activeEvents.includes('sangeet') && (
+          <ScrollTransitionSection id="sangeet">
+            <SceneSangeet />
+          </ScrollTransitionSection>
+        )}
 
-        <ScrollTransitionSection id="manglik">
-          <SceneManglik />
-        </ScrollTransitionSection>
+        {activeEvents.includes('manglik') && (
+          <ScrollTransitionSection id="manglik">
+            <SceneManglik />
+          </ScrollTransitionSection>
+        )}
 
-        <ScrollTransitionSection id="haldi">
-          <SceneHaldi />
-        </ScrollTransitionSection>
+        {activeEvents.includes('haldi') && (
+          <ScrollTransitionSection id="haldi">
+            <SceneHaldi />
+          </ScrollTransitionSection>
+        )}
 
-        <ScrollTransitionSection id="wedding">
-          <SceneWedding />
-        </ScrollTransitionSection>
+        {activeEvents.includes('wedding') && (
+          <ScrollTransitionSection id="wedding">
+            <SceneWedding />
+          </ScrollTransitionSection>
+        )}
 
         <ScrollTransitionSection id="rsvp">
-          <SceneRsvp onReplay={handleReplay} />
+          <SceneRsvp onReplay={handleReplay} allowedEvents={activeEvents} />
         </ScrollTransitionSection>
       </main>
     </div>

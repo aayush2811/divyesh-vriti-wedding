@@ -700,7 +700,13 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
   /* -------------------------------------------------------------------------- */
   /* SCENE 2: WELCOME & BLESSINGS (One-by-one reveal triggered after envelope)  */
   /* -------------------------------------------------------------------------- */
-  export function SceneWelcome({ isRevealed = true }: { isRevealed?: boolean }) {
+  export function SceneWelcome({
+    isRevealed = true,
+    firstEventId = 'sangeet',
+  }: {
+    isRevealed?: boolean;
+    firstEventId?: string;
+  }) {
     return (
       <motion.div
         initial={false}
@@ -734,7 +740,7 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
 
           {/* Keyed on isRevealed so line-by-line animation plays AFTER the envelope finishes opening! */}
           {isRevealed && (
-            <div key="welcome-lines" className="relative z-10 px-7 pt-10 pb-14 sm:py-8 sm:px-9 text-center">
+            <div key="welcome-lines" className="relative z-10 px-7 pt-8 pb-20 sm:py-8 sm:px-9 text-center">
               <BlurReveal delay={0.15}>
                 <h2 className="font-guj-serif text-lg sm:text-xl font-bold text-[#6D3B32]">
                   ॥ શુભ લગ્નોત્સવ ॥
@@ -768,21 +774,23 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
                 </BlurReveal>
               </div>
 
-              <BlurReveal delay={2.0} className="border-t border-[#D4AF37]/45 pt-2.5 text-[11px] sm:text-[12px] leading-relaxed text-[#5A3530]">
-                <p className="font-guj-serif font-semibold text-[#6D3B32] ">
-                  <span className="font-bold text-[#6D3B32] ">દર્શનાભિલાષી:</span>{' '}
-                  <p >
+              <BlurReveal delay={2.0} className="border-t border-[#D4AF37]/45 pt-2 text-[11px] sm:text-[12px] leading-snug text-[#5A3530]">
+                <div className="font-guj-serif font-semibold text-[#6D3B32]">
+                  <span className="font-bold text-[#6D3B32]">દર્શનાભિલાષી:</span>
+                  <span className="block">
                     સ્વ. કાંતિલાલ ભોગીલાલ શાહ,
                     <br />
                     ગં. સરલાબેન કાંતિલાલ શાહ
-                  </p>
-                </p>
-                {/* <p className="mt-1 font-guj-sans">
-                <span className="font-semibold text-[#6D3B32]">સ્નેહાધીન:</span>{' '}
-                શ્રી રાકેશભાઈ કાંતિલાલ શાહ - સૌ. ભાવિકાબેન,
-                <br />
-                શ્રી મેહુલભાઈ કાંતિલાલ શાહ, સૌ. શિલ્પાબેન
-              </p> */}
+                  </span>
+                </div>
+                <div className="mt-1.5 font-guj-serif font-semibold text-[#6D3B32]">
+                  <span className="font-bold text-[#6D3B32]">નિમંત્રક:</span>
+                  <span className="block">
+                    રાકેશ કાંતિલાલ શાહ,
+                    <br />
+                    મેહુલ કાંતિલાલ શાહ
+                  </span>
+                </div>
               </BlurReveal>
             </div>
           )}
@@ -791,12 +799,12 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
           {isRevealed && (
             <motion.button
               type="button"
-              onClick={() => document.getElementById('sangeet')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById(firstEventId)?.scrollIntoView({ behavior: 'smooth' })}
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 2.35 }}
-              aria-label="Scroll down to Sangeet ceremony"
-              className="absolute bottom-[19%] left-1/2 -translate-x-1/2 z-20 flex cursor-pointer flex-col items-center gap-0.5 px-3 py-1.5"
+              aria-label="Scroll down to ceremony"
+              className="absolute bottom-[15%] left-1/2 -translate-x-1/2 z-20 flex cursor-pointer flex-col items-center gap-0.5 px-3 py-1.5"
             >
               <span className="font-royal text-[11px] font-semibold tracking-[0.3em] uppercase text-[#8E2440]">
                 Scroll
@@ -1307,11 +1315,24 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
     { id: 'wedding', label: 'Wedding', guj: 'શુભ લગ્નોત્સવ' },
   ] as const;
 
-  export function SceneRsvp({ onReplay }: { onReplay: () => void }) {
+  export function SceneRsvp({
+    onReplay,
+    allowedEvents = ['sangeet', 'manglik', 'haldi', 'wedding'],
+  }: {
+    onReplay: () => void;
+    allowedEvents?: string[];
+  }) {
+    const visibleEventOptions = (() => {
+      const filtered = EVENT_OPTIONS.filter((ev) => allowedEvents.includes(ev.id));
+      if (filtered.length > 0) return filtered;
+      return [{ id: 'manglik', label: 'Manglik Prasango', guj: 'માંગલિક પ્રસંગો' }] as const;
+    })();
     const [timeLeft, setTimeLeft] = useState(computeTimeLeft);
     const [name, setName] = useState('');
     const [guests, setGuests] = useState(2);
-    const [selectedEvents, setSelectedEvents] = useState<string[]>(['sangeet', 'haldi', 'wedding']);
+    const [selectedEvents, setSelectedEvents] = useState<string[]>(() =>
+      visibleEventOptions.map((ev) => ev.id)
+    );
     const [error, setError] = useState('');
     const [submittedRsvp, setSubmittedRsvp] = useState<{
       name: string;
@@ -1346,7 +1367,8 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
     };
 
     const buildWhatsAppUrl = (guestName: string, guestCount: number, events: string[]) => {
-      const eventLabels = EVENT_OPTIONS.filter((ev) => events.includes(ev.id))
+      const eventLabels = visibleEventOptions
+        .filter((ev) => events.includes(ev.id))
         .map((ev) => `• ${ev.guj} (${ev.label})`)
         .join('\n');
       const text = `॥ શ્રી ગણેશાય નમઃ ॥\nRSVP — Divyesh & Vriti Wedding\n\nName: ${guestName}\nGuests: ${guestCount}\nAttending:\n${eventLabels}`;
@@ -1379,7 +1401,8 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
             body: JSON.stringify({
               name: trimmed,
               guests,
-              events: EVENT_OPTIONS.filter((ev) => selectedEvents.includes(ev.id))
+              events: visibleEventOptions
+                .filter((ev) => selectedEvents.includes(ev.id))
                 .map((ev) => ev.label)
                 .join(', '),
               submittedAt: new Date().toLocaleString('en-IN', {
@@ -1517,8 +1540,16 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {EVENT_OPTIONS.map((ev) => {
+                  <div
+                    className={`grid gap-1.5 ${
+                      visibleEventOptions.length === 1
+                        ? 'grid-cols-1'
+                        : visibleEventOptions.length === 2
+                          ? 'grid-cols-2'
+                          : 'grid-cols-3'
+                    }`}
+                  >
+                    {visibleEventOptions.map((ev) => {
                       const checked = selectedEvents.includes(ev.id);
                       return (
                         <button
