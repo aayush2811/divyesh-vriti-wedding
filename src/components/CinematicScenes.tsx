@@ -763,7 +763,7 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
                     ચિ. વિર્તિ
                   </h3>
                   <p className="font-guj-sans text-[12px] sm:text-[14px] text-[#5A3530] mt-0.5">
-                    (સુપુત્રી સૌ. જુગીશાબેન તથા શ્રી યતીનભાઈ ચિનુભાઈ શાહ )
+                    (સુપુત્રી સૌ. જીગીશાબેન તથા શ્રી યતીનભાઈ ચિનુભાઈ શાહ )
                   </p>
                 </BlurReveal>
               </div>
@@ -1143,7 +1143,7 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
                 <p className="flex items-baseline justify-center gap-1.5 font-bold">
                   <span className="w-[94px] whitespace-nowrap text-right text-[#FEF08A]">હલ્દી</span>
                   <span>—</span>
-                  <span className="w-[130px] whitespace-nowrap text-left">બપોરે ૧૧:૦૦ કલાકે</span>
+                  <span className="w-[130px] whitespace-nowrap text-left">સવારે ૧૧:૦૦ કલાકે</span>
                 </p>
               </SceneLine>
               <SceneLine show={showText} delay={1.4}>
@@ -1245,7 +1245,7 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
               </SceneLine>
               <SceneLine show={showText} delay={1.3}>
                 <p>
-                  <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — બપોરે ૧૧:૩૦ કલાકે
+                  <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — સવારે ૧૧:૩૦ કલાકે
                 </p>
               </SceneLine>
               <SceneLine show={showText} delay={1.55}>

@@ -36,17 +36,54 @@ export default function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [activeScene, setActiveScene] = useState('welcome');
 
-  const handleToggleMusic = () => {
-    const playing = weddingAudio.toggle();
+  const handleToggleMusic = async () => {
+    const playing = await weddingAudio.toggle();
     setIsMusicPlaying(playing);
   };
 
-  const handleSealTap = () => {
-    if (!weddingAudio.getIsPlaying()) {
-      const playing = weddingAudio.start();
+  const handleSealTap = async () => {
+    if (!weddingAudio.isUserMuted() && !weddingAudio.getIsPlaying()) {
+      const playing = await weddingAudio.start();
       setIsMusicPlaying(playing);
     }
   };
+
+  // Autoplay music by default; if browser blocks autoplay on load, unlock on first tap/touch
+  useEffect(() => {
+    let cancelled = false;
+
+    const attemptStart = async () => {
+      const playing = await weddingAudio.tryAutoStart();
+      if (!cancelled && playing) {
+        setIsMusicPlaying(true);
+        cleanupListeners();
+      }
+    };
+
+    const onFirstInteraction = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.('[data-music-toggle="true"]')) return;
+      void attemptStart();
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener('pointerdown', onFirstInteraction);
+      window.removeEventListener('touchstart', onFirstInteraction);
+      window.removeEventListener('click', onFirstInteraction);
+      window.removeEventListener('keydown', onFirstInteraction);
+    };
+
+    void attemptStart();
+    window.addEventListener('pointerdown', onFirstInteraction, { passive: true });
+    window.addEventListener('touchstart', onFirstInteraction, { passive: true });
+    window.addEventListener('click', onFirstInteraction, { passive: true });
+    window.addEventListener('keydown', onFirstInteraction, { passive: true });
+
+    return () => {
+      cancelled = true;
+      cleanupListeners();
+    };
+  }, []);
 
   const handleEnvelopeOpened = () => {
     setEnvelopeOpen(true);

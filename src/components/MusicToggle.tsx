@@ -10,6 +10,7 @@ export function MusicToggle({ isPlaying, onToggle }: MusicToggleProps) {
   return (
     <motion.button
       type="button"
+      data-music-toggle="true"
       onClick={onToggle}
       aria-label={isPlaying ? 'Mute wedding music' : 'Play Shehnai wedding music'}
       title={isPlaying ? 'Mute Shehnai / Sitar' : 'Play Shehnai / Sitar'}

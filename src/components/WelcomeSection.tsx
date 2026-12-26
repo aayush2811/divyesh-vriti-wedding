@@ -131,7 +131,7 @@ export function WelcomeSection() {
                   ચિ. વિર્તિ
                 </h3>
                 <p className="mt-2 font-guj-sans text-[13px] sm:text-sm leading-relaxed text-[#5C2B33]">
-                  (સુપુત્રી સૌ. જુગીશાબેન તથા શ્રી યતીનભાઈ ચિનુભાઈ શાહ — બહિયલ)
+                  (સુપુત્રી સૌ. જીગીશાબેન તથા શ્રી યતીનભાઈ ચિનુભાઈ શાહ — બહિયલ)
                 </p>
               </motion.div>
             </div>

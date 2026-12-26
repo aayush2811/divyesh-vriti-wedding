@@ -1,9 +1,11 @@
 // Background music player for /assets/wedding-music.mp3
-// Triggered on user tap (seal break or music toggle) for 100% iOS Safari & Android compatibility.
+// Attempts autoplay on load and automatically starts on the first user gesture
+// (seal tap, touch, or click) if the browser blocks unmuted autoplay.
 
 class WeddingAudioEngine {
   private audio: HTMLAudioElement | null = null;
   private isPlaying = false;
+  private userMuted = false;
 
   private ensureAudio(): HTMLAudioElement {
     if (!this.audio) {
@@ -15,23 +17,42 @@ class WeddingAudioEngine {
     return this.audio;
   }
 
-  public start(): boolean {
+  public async start(): Promise<boolean> {
+    this.userMuted = false;
     const el = this.ensureAudio();
-    this.isPlaying = true;
-    el.play().catch(() => {
+    try {
+      await el.play();
+      this.isPlaying = true;
+      return true;
+    } catch {
       this.isPlaying = false;
-    });
-    return this.isPlaying;
+      return false;
+    }
+  }
+
+  public async tryAutoStart(): Promise<boolean> {
+    if (this.userMuted) return false;
+    if (this.isPlaying && this.audio && !this.audio.paused) return true;
+    const el = this.ensureAudio();
+    try {
+      await el.play();
+      this.isPlaying = true;
+      return true;
+    } catch {
+      this.isPlaying = false;
+      return false;
+    }
   }
 
   public stop(): void {
+    this.userMuted = true;
     if (this.audio) {
       this.audio.pause();
     }
     this.isPlaying = false;
   }
 
-  public toggle(): boolean {
+  public async toggle(): Promise<boolean> {
     if (this.isPlaying) {
       this.stop();
       return false;
@@ -41,6 +62,10 @@ class WeddingAudioEngine {
 
   public getIsPlaying(): boolean {
     return this.isPlaying;
+  }
+
+  public isUserMuted(): boolean {
+    return this.userMuted;
   }
 }
 
