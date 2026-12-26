@@ -48,14 +48,20 @@ export default function App() {
     }
   };
 
-  // Autoplay music by default; if browser blocks autoplay on load, unlock on first tap/touch
+  // Autoplay music by default; if browser blocks autoplay on load, unlock on first valid user gesture
   useEffect(() => {
-    let cancelled = false;
+    const unsubscribe = weddingAudio.subscribe(setIsMusicPlaying);
+
+    const cleanupListeners = () => {
+      window.removeEventListener('touchend', onFirstInteraction);
+      window.removeEventListener('mouseup', onFirstInteraction);
+      window.removeEventListener('click', onFirstInteraction);
+      window.removeEventListener('keydown', onFirstInteraction);
+    };
 
     const attemptStart = async () => {
       const playing = await weddingAudio.tryAutoStart();
-      if (!cancelled && playing) {
-        setIsMusicPlaying(true);
+      if (playing) {
         cleanupListeners();
       }
     };
@@ -66,21 +72,14 @@ export default function App() {
       void attemptStart();
     };
 
-    const cleanupListeners = () => {
-      window.removeEventListener('pointerdown', onFirstInteraction);
-      window.removeEventListener('touchstart', onFirstInteraction);
-      window.removeEventListener('click', onFirstInteraction);
-      window.removeEventListener('keydown', onFirstInteraction);
-    };
-
     void attemptStart();
-    window.addEventListener('pointerdown', onFirstInteraction, { passive: true });
-    window.addEventListener('touchstart', onFirstInteraction, { passive: true });
+    window.addEventListener('touchend', onFirstInteraction, { passive: true });
+    window.addEventListener('mouseup', onFirstInteraction, { passive: true });
     window.addEventListener('click', onFirstInteraction, { passive: true });
     window.addEventListener('keydown', onFirstInteraction, { passive: true });
 
     return () => {
-      cancelled = true;
+      unsubscribe();
       cleanupListeners();
     };
   }, []);
