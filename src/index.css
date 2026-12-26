@@ -16,8 +16,8 @@
   --color-marigold: #F59E0B;
   --color-saffron: #D97706;
 
-  --font-guj-serif: "Noto Serif Gujarati", "Cormorant Garamond", serif;
-  --font-guj-sans: "Noto Sans Gujarati", "Plus Jakarta Sans", sans-serif;
+  --font-guj-serif: "Noto Serif Gujarati", "Kohinoor Gujarati", "Shruti", "Cormorant Garamond", serif;
+  --font-guj-sans: "Noto Sans Gujarati", "Kohinoor Gujarati", "Shruti", "Plus Jakarta Sans", sans-serif;
   --font-display: "Cinzel Decorative", "Cinzel", serif;
   --font-royal: "Cinzel", "Cormorant Garamond", serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -26,7 +26,12 @@
 }
 
 @layer base {
+  :root,
   html {
+    color-scheme: light only;
+    forced-color-adjust: none;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -37,10 +42,14 @@
   }
 
   body {
+    color-scheme: light only;
+    forced-color-adjust: none;
     font-family: var(--font-guj-sans);
     background-color: #F7EFE4;
     color: #4A2C2A;
     overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
