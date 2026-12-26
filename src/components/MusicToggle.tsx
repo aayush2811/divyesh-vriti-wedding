@@ -18,7 +18,7 @@ export function MusicToggle({ isPlaying, onToggle }: MusicToggleProps) {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3, type: 'spring', stiffness: 260, damping: 20 }}
       whileTap={{ scale: 0.92 }}
-      className="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full border border-[#C59B5F]/75 bg-[#FAF4EC]/90 px-3 py-2 text-[#6D3B32] shadow-[0_8px_22px_rgba(109,59,50,0.18)] backdrop-blur-md transition-all hover:bg-[#FFFDF9] cursor-pointer"
+      className="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full border border-[#C59B5F]/75 bg-gradient-to-b from-[#FAF4EC]/95 to-[#F2E6D6]/95 px-3 py-2 text-[#6D3B32] shadow-[0_8px_22px_rgba(109,59,50,0.18)] backdrop-blur-md transition-all hover:from-[#FFFDF9] hover:to-[#FAF4EC] cursor-pointer"
     >
       {isPlaying && (
         <span

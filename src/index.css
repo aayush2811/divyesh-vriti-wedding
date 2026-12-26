@@ -28,7 +28,7 @@
 @layer base {
   :root,
   html {
-    color-scheme: light only;
+    color-scheme: light dark;
     forced-color-adjust: none;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -42,7 +42,7 @@
   }
 
   body {
-    color-scheme: light only;
+    color-scheme: light dark;
     forced-color-adjust: none;
     font-family: var(--font-guj-sans);
     background-color: #F7EFE4;
@@ -50,6 +50,16 @@
     overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Prevent Samsung Internet / Android Force Dark Mode from inverting light Kankotri colors */
+  @media (prefers-color-scheme: dark) {
+    :root,
+    html,
+    body {
+      background-color: #340610;
+      color: #4A2C2A;
+    }
   }
 }
 

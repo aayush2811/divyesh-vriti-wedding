@@ -1282,7 +1282,7 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
                   href={getGoogleCalendarUrl(CALENDAR_EVENTS.wedding)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-[#FFFDF9]/90 px-3 py-1.5 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
+                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-gradient-to-b from-[#FFFDF9]/95 to-[#F7EDE0]/95 px-3 py-1.5 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
                 >
                   <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
                 </a>
