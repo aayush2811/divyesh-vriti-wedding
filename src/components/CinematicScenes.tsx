@@ -1385,24 +1385,6 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
             </SceneLine>
           </div>
 
-          {/* Signature Hashtag cleanly inside the bottom marble walkway */}
-          <SceneLine
-            show={showText}
-            delay={1.85}
-            className="pointer-events-none absolute bottom-[2%] inset-x-0 z-20 text-center"
-          >
-            <div className="mx-auto max-w-[145px]">
-              <p className="font-serif italic text-[11px] sm:text-xs font-semibold text-[#5A3530] leading-tight">
-                With love,
-              </p>
-              <p className="font-script text-[15px] sm:text-base text-[#8E2440] leading-tight">
-                Virti &amp; Divyesh
-              </p>
-              <p className="font-ui text-[9.5px] font-bold tracking-[0.06em] text-[#6D3B32] mt-0.5">
-                #jodiVISHesh
-              </p>
-            </div>
-          </SceneLine>
         </motion.div>
       </div>
     );
