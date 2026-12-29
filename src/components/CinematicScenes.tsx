@@ -1195,8 +1195,25 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
   }
 
   /* -------------------------------------------------------------------------- */
-  /* SCENE 6: SHUBH LAGNOTSHAV — THE WEDDING (Full-Bleed Mandap & Varmala)      */
+  /* SCENE 6: SHUBH LAGNOTSHAV — THE WEDDING (Animated Mandap & Reflection Pool)*/
   /* -------------------------------------------------------------------------- */
+  const POOL_DIYA_GLOWS = [
+    { left: '11.3%', top: '87.2%', delay: 0.1 },
+    { left: '14.3%', top: '90.3%', delay: 0.6 },
+    { left: '17%', top: '86.3%', delay: 1.1 },
+    { left: '85.2%', top: '89.9%', delay: 0.35 },
+    { left: '87.9%', top: '87%', delay: 0.85 },
+    { left: '91.5%', top: '85.3%', delay: 1.3 },
+  ];
+
+  const MANDAP_PETALS = [
+    { left: '16%', delay: 0, duration: 7.5, size: 8 },
+    { left: '32%', delay: 1.8, duration: 8.5, size: 7 },
+    { left: '50%', delay: 0.9, duration: 9.0, size: 9 },
+    { left: '68%', delay: 2.6, duration: 7.8, size: 7 },
+    { left: '83%', delay: 1.3, duration: 8.2, size: 8 },
+  ];
+
   export function SceneWedding() {
     const [showText, setShowText] = useState(false);
 
@@ -1204,77 +1221,155 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
       <div className="relative flex w-full items-center justify-center p-0">
         <motion.div
           onViewportEnter={() => setShowText(true)}
-          viewport={{ once: true, amount: 0.35 }}
+          viewport={{ once: true, amount: 0.3 }}
           className="relative w-full min-h-[100svh] sm:min-h-0 sm:aspect-[9/16] sm:rounded-3xl border-0 sm:border sm:border-[#D4AF37]/45 bg-[#FAF4EC] sm:shadow-[0_24px_70px_rgba(0,0,0,0.65)] text-center flex flex-col justify-start overflow-hidden"
         >
-          {/* Animated Heritage Ganesha, Sandstone Pillars & Peacock Garden Video */}
-          <video
-            src="/assets/wedding-bg.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="pointer-events-none absolute inset-0 w-full h-full max-h-full object-cover object-center transform-gpu"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#FAF4EC] to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#FAF4EC] to-transparent"
+          {/* Cleaned Royal Mandap & Reflection Pool Backdrop with subtle breathing zoom */}
+          <motion.img
+            src="/assets/wedding-mandap-clean.jpg"
+            alt="Royal sandstone wedding mandap with Virti and Divyesh over reflection pool"
+            animate={{ scale: [1.03, 1.0, 1.03] }}
+            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center transform-gpu"
           />
 
-          {/* Typography centered cleanly below the golden Ganesha emblem and between sandstone pillars */}
-          <div className="relative z-10 px-10 pt-[31%] pb-4 text-center">
+          {/* Subtle swaying floral garland accents on top-left & top-right */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ rotate: [-2.4, 2.4, -2.4] }}
+            transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: 'top center' }}
+            className="pointer-events-none absolute top-0 left-[12.5%] z-10 flex flex-col items-center opacity-80"
+          >
+            <div className="h-14 w-[1.5px] bg-gradient-to-b from-[#D4AF37]/70 to-[#F3DF9B]/30" />
+            <span className="h-2 w-2 rounded-full bg-[#F472B6]/80 shadow-[0_0_6px_rgba(244,114,182,0.55)]" />
+          </motion.div>
+          <motion.div
+            aria-hidden="true"
+            animate={{ rotate: [2.4, -2.4, 2.4] }}
+            transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: 'top center' }}
+            className="pointer-events-none absolute top-0 right-[12.5%] z-10 flex flex-col items-center opacity-80"
+          >
+            <div className="h-14 w-[1.5px] bg-gradient-to-b from-[#D4AF37]/70 to-[#F3DF9B]/30" />
+            <span className="h-2 w-2 rounded-full bg-[#F472B6]/80 shadow-[0_0_6px_rgba(244,114,182,0.55)]" />
+          </motion.div>
+
+          {/* Warm flickering glows on left & right hanging brass diyas */}
+          {[
+            { pos: 'left-[10%] top-[17.8%]', delay: 0 },
+            { pos: 'right-[10%] top-[17.8%]', delay: 0.45 },
+          ].map((lamp, idx) => (
+            <motion.div
+              key={idx}
+              aria-hidden="true"
+              animate={{ opacity: [0.55, 1, 0.6, 0.95, 0.55], scale: [0.92, 1.15, 0.96, 1.1, 0.92] }}
+              transition={{ duration: 2.6, delay: lamp.delay, repeat: Infinity, ease: 'easeInOut' }}
+              className={`pointer-events-none absolute ${lamp.pos} -translate-x-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.75)_0%,rgba(245,158,11,0.28)_45%,transparent_72%)]`}
+            />
+          ))}
+
+          {/* Warm Havan Kund fire glow inside the Mandap */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: [0.45, 0.85, 0.5], scale: [0.95, 1.12, 0.95] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute left-1/2 top-[83%] -translate-x-1/2 -translate-y-1/2 z-10 h-12 w-12 rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.65)_0%,rgba(245,158,11,0.22)_50%,transparent_75%)]"
+          />
+
+          {/* Shimmering reflection pool water + floating diya glows */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ opacity: [0.15, 0.42, 0.15] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute inset-x-0 top-[84%] h-[11%] z-10 bg-[linear-gradient(90deg,rgba(255,255,255,0.22)_0%,transparent_32%,transparent_68%,rgba(255,255,255,0.22)_100%)]"
+          />
+          {POOL_DIYA_GLOWS.map((glow, idx) => (
+            <motion.div
+              key={idx}
+              aria-hidden="true"
+              style={{ left: glow.left, top: glow.top }}
+              animate={{ opacity: [0.45, 0.95, 0.5], scale: [0.9, 1.18, 0.9] }}
+              transition={{ duration: 2.4, delay: glow.delay, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-10 h-3 w-3 rounded-full bg-[radial-gradient(circle,rgba(254,240,138,0.85)_0%,rgba(245,158,11,0.28)_55%,transparent_80%)]"
+            />
+          ))}
+
+          {/* Gentle drifting rose petals */}
+          {MANDAP_PETALS.map((petal, idx) => (
+            <motion.span
+              key={idx}
+              aria-hidden="true"
+              style={{ left: petal.left, width: petal.size, height: petal.size * 0.7 }}
+              initial={{ y: -20, opacity: 0, rotate: 0 }}
+              animate={{
+                y: ['0vh', '82vh'],
+                x: [0, idx % 2 === 0 ? 14 : -14, 0],
+                opacity: [0, 0.75, 0.65, 0],
+                rotate: [0, 180, 360],
+              }}
+              transition={{
+                duration: petal.duration,
+                delay: petal.delay,
+                repeat: Infinity,
+                ease: 'linear',
+              }}
+              className="pointer-events-none absolute top-4 z-10 rounded-full bg-gradient-to-br from-[#FDA4AF] to-[#E11D48]/80 shadow-sm"
+            />
+          ))}
+
+          {/* Crisp Typography centered cleanly above the Mandap dome */}
+          <div className="relative z-20 px-12 pt-[10%] pb-3 text-center">
             <SceneLine show={showText} delay={0.1}>
-              <h2 className="font-guj-serif text-[17px] sm:text-[19px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
+              <h2 className="font-guj-serif text-[17px] sm:text-[18px] font-bold text-[#8E2440] drop-shadow-[0_1px_2px_rgba(250,244,236,0.9)]">
                 ॥ શુભ લગ્નોત્સવ ॥
               </h2>
             </SceneLine>
-            <SceneLine show={showText} delay={0.45}>
-              <p className="font-guj-serif text-[12.5px] sm:text-[13.5px] font-bold text-[#6D3B32]">
+            <SceneLine show={showText} delay={0.35}>
+              <p className="font-guj-serif text-[12px] sm:text-[13px] font-bold text-[#6D3B32]">
                 મંગળવાર, ૨૬.૦૧.૨૦૨૭
               </p>
-              <GoldDivider className="my-2.5 w-24 mx-auto" tone="maroon" />
+              <GoldDivider className="my-1.5 w-24 mx-auto" tone="maroon" />
             </SceneLine>
 
-            <div className="space-y-2.5 font-guj-serif text-[11.5px] sm:text-[12.5px] font-bold text-[#5A3530]">
-              <SceneLine show={showText} delay={0.8}>
+            <div className="space-y-1.5 font-guj-serif text-[11px] sm:text-[12px] font-bold text-[#4A2C2A]">
+              <SceneLine show={showText} delay={0.6}>
                 <p>
-                  <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે{' '}
-                  <span className="mt-1 block font-guj-sans text-[10px] sm:text-[10.5px] font-semibold text-[#7B4B20]">(સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર,<br /> નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)</span>
+                  <span className="font-bold text-[#8E2440]">જાન પ્રસ્થાન</span> — સવારે ૦૮:૩૦ કલાકે
+                  <span className="mt-0.5 block font-guj-sans text-[9.5px] sm:text-[10px] font-semibold text-[#6D3B32]">
+                    (સ્થળ: ૬૦૪, સિંદૂર સામર્થ્ય, સેલેસ્ટિયાની સામે, કર્મચારી નગર, નારણપુરા, અમદાવાદ-૩૮૦૦૬૩)
+                  </span>
                 </p>
               </SceneLine>
-              <SceneLine show={showText} delay={1.05}>
+              <SceneLine show={showText} delay={0.85}>
                 <p>
                   <span className="font-bold text-[#8E2440]">વરમાળા</span> — સવારે ૧૧:૦૦ કલાકે
                 </p>
               </SceneLine>
-              <SceneLine show={showText} delay={1.3}>
+              <SceneLine show={showText} delay={1.05}>
                 <p>
                   <span className="font-bold text-[#8E2440]">ભોજન સમારંભ</span> — સવારે ૧૧:૩૦ કલાકે
                 </p>
               </SceneLine>
-              <SceneLine show={showText} delay={1.55}>
+              <SceneLine show={showText} delay={1.25}>
                 <p>
                   <span className="font-bold text-[#8E2440]">હસ્ત મેળાપ</span> — બપોરે ૧૨:૩૯ કલાકે
                 </p>
               </SceneLine>
             </div>
 
-            <SceneLine show={showText} delay={1.85} className="mt-1.5">
-              <p className="font-guj-sans text-[10px] sm:text-[11px] font-semibold leading-snug text-[#5A3530] max-w-[265px] mx-auto">
+            <SceneLine show={showText} delay={1.45} className="mt-1.5">
+              <p className="font-guj-sans text-[9.5px] sm:text-[10.5px] font-semibold leading-snug text-[#5A3530] max-w-[260px] mx-auto">
                 {VENUES.wedding.guj}
               </p>
             </SceneLine>
-            <SceneLine show={showText} delay={2.2}>
-              <div className="mt-2.5 flex flex-nowrap gap-2 justify-center">
+            <SceneLine show={showText} delay={1.65}>
+              <div className="mt-2 flex flex-nowrap gap-2 justify-center">
                 <a
                   href={VENUES.wedding.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-3 py-1.5 text-[10.5px] font-ui font-bold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
+                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full bg-[#8E2440] px-3 py-1.5 text-[10px] font-ui font-bold text-[#FAF4EC] shadow-md hover:bg-[#741C33]"
                 >
                   <MapPin className="w-3 h-3 shrink-0" /> Google Maps
                 </a>
@@ -1282,13 +1377,32 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
                   href={getGoogleCalendarUrl(CALENDAR_EVENTS.wedding)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-gradient-to-b from-[#FFFDF9]/95 to-[#F7EDE0]/95 px-3 py-1.5 text-[10.5px] font-ui font-semibold text-[#6D3B32]"
+                  className="inline-flex whitespace-nowrap items-center justify-center gap-1 rounded-full border border-[#B68438] bg-gradient-to-b from-[#FFFDF9]/95 to-[#F7EDE0]/95 px-3 py-1.5 text-[10px] font-ui font-semibold text-[#6D3B32]"
                 >
                   <CalendarPlus className="w-3 h-3 shrink-0" /> Calendar
                 </a>
               </div>
             </SceneLine>
           </div>
+
+          {/* Signature Hashtag cleanly inside the bottom marble walkway */}
+          <SceneLine
+            show={showText}
+            delay={1.85}
+            className="pointer-events-none absolute bottom-[2%] inset-x-0 z-20 text-center"
+          >
+            <div className="mx-auto max-w-[145px]">
+              <p className="font-serif italic text-[11px] sm:text-xs font-semibold text-[#5A3530] leading-tight">
+                With love,
+              </p>
+              <p className="font-script text-[15px] sm:text-base text-[#8E2440] leading-tight">
+                Virti &amp; Divyesh
+              </p>
+              <p className="font-ui text-[9.5px] font-bold tracking-[0.06em] text-[#6D3B32] mt-0.5">
+                #jodiVISHesh
+              </p>
+            </div>
+          </SceneLine>
         </motion.div>
       </div>
     );
@@ -1348,6 +1462,7 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
     });
     const [toast, setToast] = useState<string | null>(null);
     const [showRsvp, setShowRsvp] = useState(false);
+    const [showConfetti, setShowConfetti] = useState(false);
 
     useEffect(() => {
       const id = window.setInterval(() => setTimeLeft(computeTimeLeft()), 1000);
@@ -1426,6 +1541,8 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
         // ignore storage errors
       }
       setIsSubmitting(false);
+      setShowConfetti(true);
+      window.setTimeout(() => setShowConfetti(false), 2600);
       showToast('RSVP confirmed! આભાર ✨');
     };
 
@@ -1445,6 +1562,37 @@ function GoldSathiyaMedallion({ className = 'w-14 h-14' }: { className?: string 
             playsInline
             className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center transform-gpu"
           />
+
+          {/* Celebratory Gold & Rose Confetti Burst on RSVP Submit */}
+          {showConfetti && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+              {Array.from({ length: 22 }).map((_, idx) => {
+                const angle = (idx / 22) * Math.PI * 2;
+                const distance = 90 + (idx % 4) * 38;
+                const colors = ['#D4AF37', '#8E2440', '#F472B6', '#F3DF9B', '#FB7185'];
+                return (
+                  <motion.span
+                    key={idx}
+                    style={{
+                      backgroundColor: colors[idx % colors.length],
+                      width: idx % 2 === 0 ? 7 : 5,
+                      height: idx % 2 === 0 ? 7 : 9,
+                    }}
+                    initial={{ left: '50%', top: '52%', x: 0, y: 0, opacity: 1, scale: 0.6, rotate: 0 }}
+                    animate={{
+                      x: Math.cos(angle) * distance,
+                      y: Math.sin(angle) * distance + 45,
+                      opacity: [1, 1, 0],
+                      scale: [0.6, 1.15, 0.7],
+                      rotate: (idx % 2 === 0 ? 1 : -1) * 260,
+                    }}
+                    transition={{ duration: 1.9, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute rounded-sm shadow-sm"
+                  />
+                );
+              })}
+            </div>
+          )}
 
           <div className="relative z-10">
             {/* Step 1: Live Countdown */}
